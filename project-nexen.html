@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VP3X74JS60"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VP3X74JS60');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>NEXEN Tire Global Website UX/UI &amp; GEO — Yunchae Cho</title>
+    <meta name="description" content="Case study: a journey-based evaluation of the content, GEO, and UX/UI of NEXEN Tire's global websites.">
+    <!-- apply the saved theme before first paint (no flash) -->
+    <script>try{var t=localStorage.getItem('site-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="icon" type="image/png" href="media/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/glass.css">
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <nav class="nav glass" aria-label="Primary">
+      <a class="nav-brand" href="index.html" aria-label="Yunchae Cho, home"><span class="nav-mark" aria-hidden="true">YC</span><span>Yunchae Cho</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#selected" aria-current="page">Projects</a></li>
+        <li><a href="trajectory.html">Trajectory</a></li>
+        <li><a href="photographs.html">Photos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://drive.google.com/file/d/1BBQ17-YOjaDXYRmVkan-WC8LQe3_So5N/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+      </ul>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+
+    <main class="page page-case has-toc">
+      <a class="back-link" href="index.html#selected"><i class="bi bi-arrow-left" aria-hidden="true"></i>All projects</a>
+      <span class="eyebrow" style="display:block">Case study &middot; Industry&ndash;academia project with NEXEN Tire &middot; Grand Prize</span>
+      <h1 class="page-title">One Structure, Many Markets:<br>NEXEN Tire Global Websites</h1>
+      <p class="lede">NEXEN Tire runs a separate website for each market. I led an 8-person team that compared six of them with four global competitors along one customer journey. The problems turned out to live in the shared structure, so we redesigned the Tire Finder and key pages around one common structure with localized content.</p>
+
+      <dl class="meta-grid meta-3 glass" data-reveal>
+        <div><dt class="meta-label">Duration</dt><dd class="meta-value">Sep &ndash; Oct 2026 (4 weeks)</dd></div>
+        <div><dt class="meta-label">Team</dt><dd class="meta-value">8 students</dd></div>
+        <div><dt class="meta-label">My role</dt><dd class="meta-value">Project lead</dd></div>
+        <div><dt class="meta-label">Methods</dt><dd class="meta-value">Journey mapping &middot; Heuristic &amp; IA audit &middot; Competitive benchmark &middot; GEO scoring</dd></div>
+        <div><dt class="meta-label">Tools</dt><dd class="meta-value">Figma &middot; DiagnoSEO</dd></div>
+        <div><dt class="meta-label">Partner</dt><dd class="meta-value">NEXEN Tire &times; Korea University ITS</dd></div>
+      </dl>
+
+      <div class="case-layout">
+        <div class="case-body">
+      <!-- 01 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="background">
+        <span class="eyebrow">01</span>
+        <h2>Background &amp; Goal</h2>
+        <div class="two-col">
+          <div>
+            <h3>Background</h3>
+            <p>NEXEN Tire runs separate websites for 20+ markets. Buyers in each market replace tires for different reasons, yet every site has to carry one brand.</p>
+          </div>
+          <div>
+            <h3>Goal</h3>
+            <ul class="ticks">
+              <li>Raise conversion: turn site visits into dealer inquiries and purchases</li>
+              <li>Improve usability, so buyers can find the right tire with less effort</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="approach">
+        <span class="eyebrow">02</span>
+        <h2>Approach</h2>
+        <p>Markets differ, but every buyer moves through the same six decision stages. So I made <strong>the journey, not the country, the unit of comparison</strong>, and scored each stage on the lens that matters most there.</p>
+        <figure class="diagram">
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 1100 250" role="img" aria-labelledby="nlfig-t">
+            <title id="nlfig-t">Six journey stages as columns and three lenses as rows. Content is the primary lens at awareness and advocacy, UX/UI at exploration and comparison, and GEO is evaluated at every stage.</title>
+            <rect x="230" y="16" width="132" height="40" class="d-box"/><text x="296" y="41" class="d-t">Awareness</text>
+            <rect x="370" y="16" width="132" height="40" class="d-box"/><text x="436" y="41" class="d-t">Exploration</text>
+            <rect x="510" y="16" width="132" height="40" class="d-box"/><text x="576" y="41" class="d-t">Comparison</text>
+            <rect x="650" y="16" width="132" height="40" class="d-box"/><text x="716" y="41" class="d-t">Decision</text>
+            <rect x="790" y="16" width="132" height="40" class="d-box"/><text x="856" y="41" class="d-t">Purchase</text>
+            <rect x="930" y="16" width="132" height="40" class="d-box"/><text x="996" y="41" class="d-t">Advocacy</text>
+
+            <text x="30" y="92" class="d-lane">CONTENT</text><text x="30" y="110" class="d-lane-s">what the site says</text>
+            <circle cx="296" cy="96" r="8" class="d-lane-dot"/><circle cx="436" cy="96" r="4" class="d-dot-off"/><circle cx="576" cy="96" r="4" class="d-dot-off"/><circle cx="716" cy="96" r="4" class="d-dot-off"/><circle cx="856" cy="96" r="4" class="d-dot-off"/><circle cx="996" cy="96" r="8" class="d-lane-dot"/>
+            <line x1="30" y1="124" x2="1062" y2="124" class="d-rule"/>
+
+            <text x="30" y="148" class="d-lane">UX/UI</text><text x="30" y="166" class="d-lane-s">how people use it</text>
+            <circle cx="296" cy="152" r="4" class="d-dot-off"/><circle cx="436" cy="152" r="8" class="d-lane-dot"/><circle cx="576" cy="152" r="8" class="d-lane-dot"/><circle cx="716" cy="152" r="4" class="d-dot-off"/><circle cx="856" cy="152" r="4" class="d-dot-off"/><circle cx="996" cy="152" r="4" class="d-dot-off"/>
+            <text x="506" y="180" class="d-s">Tire Finder: car &amp; size inputs</text>
+            <line x1="30" y1="190" x2="1062" y2="190" class="d-rule"/>
+
+            <text x="30" y="214" class="d-lane">GEO</text><text x="30" y="232" class="d-lane-s">how AI reads it</text>
+            <rect x="236" y="206" width="820" height="20" rx="10" class="d-lane-bar"/>
+            <text x="646" y="220" class="d-lane-l d-mid">buyers ask search engines and AI at every stage</text>
+          </svg>
+          </div>
+          <figcaption>Figure 1. The evaluation frame. Filled dots mark the primary lens for each journey stage.</figcaption>
+        </figure>
+        <p style="margin-top:18px">We audited 20+ pages across six NEXEN markets against Hankook, Bridgestone, Michelin, and Continental.</p>
+        <h3>How we measured</h3>
+        <div class="methods">
+          <article class="method">
+            <a class="method-img" href="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/method-content.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/method-content.png" alt="Content coverage analysis" data-missing="upload as nexen/method-content.png"></a>
+            <span class="insight-num">Content</span>
+            <strong>Coverage &amp; quality</strong>
+            <p>Crawled every page, checked coverage per journey stage, and AI-scored sampled pages on trust, benefit, and expertise.</p>
+          </article>
+          <article class="method">
+            <a class="method-img" href="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/method-ux-heatmap.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/method-ux-heatmap.png" alt="UX heatmap analysis" data-missing="upload as nexen/method-ux-heatmap.png"></a>
+            <span class="insight-num">UX/UI</span>
+            <strong>Heatmaps &amp; task audit</strong>
+            <p><span class="ph">[What the heatmaps showed]</span>. Counted Tire Finder steps and inputs, and rebuilt each site&rsquo;s IA tree.</p>
+          </article>
+          <article class="method">
+            <a class="method-img" href="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/method-geo.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/method-geo.png" alt="GEO score comparison" data-missing="upload as nexen/method-geo.png"></a>
+            <span class="insight-num">GEO</span>
+            <strong>AI readability score</strong>
+            <p>Scored each site with DiagnoSEO on six weighted criteria, comparing Google and AI search side by side.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="findings">
+        <span class="eyebrow">03</span>
+        <h2>What We Found</h2>
+        <p>We traced each low score back to its cause. Four symptoms led to just two.</p>
+        <figure class="diagram">
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 1100 310" role="img" aria-labelledby="nffig-t">
+            <title id="nffig-t">Four symptoms traced to two root causes. The content gap traces to localization and syncing. The GEO, UX/UI, and IA problems trace to the shared structure: page templates, navigation, and the Tire Finder.</title>
+            <defs><marker id="ahf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#8a8a8a" stroke-width="1.4"/></marker></defs>
+            <text x="30" y="16" class="d-lane">SYMPTOM</text>
+            <text x="640" y="16" class="d-lane">ROOT CAUSE</text>
+            <g transform="translate(0,24)">
+              <rect x="30" y="4" width="440" height="56" class="d-box"/>
+              <text x="46" y="27" class="d-t d-left">Journey content missing, claims unsourced</text>
+              <text x="46" y="47" class="d-s d-left">CONTENT · 18.9-pt gap in journey coverage vs. competitors</text>
+              <rect x="30" y="72" width="440" height="56" class="d-box"/>
+              <text x="46" y="95" class="d-t d-left">Pages hard for AI to parse</text>
+              <text x="46" y="115" class="d-s d-left">GEO · ~70% of the gap in machine readability &amp; entities</text>
+              <rect x="30" y="140" width="440" height="56" class="d-box"/>
+              <text x="46" y="163" class="d-t d-left">Tire Finder heavy, then a dead end</text>
+              <text x="46" y="183" class="d-s d-left">UX/UI · 1.43× more inputs per step than best competitors</text>
+              <rect x="30" y="208" width="440" height="56" class="d-box"/>
+              <text x="46" y="231" class="d-t d-left">Menus follow the org chart</text>
+              <text x="46" y="251" class="d-s d-left">IA · one &#8220;Service&#8221; menu spans three journey stages</text>
+
+              <line x1="474" y1="32" x2="636" y2="32" class="d-line" marker-end="url(#ahf)"/>
+              <path d="M474 100 L555 100 L555 150 L636 150" class="d-line" marker-end="url(#ahf)"/>
+              <path d="M474 168 L636 168" class="d-line" marker-end="url(#ahf)"/>
+              <path d="M474 236 L555 236 L555 186 L636 186" class="d-line" marker-end="url(#ahf)"/>
+
+              <rect x="640" y="4" width="430" height="56" class="d-box"/>
+              <text x="656" y="27" class="d-t d-left">Localization &amp; syncing</text>
+              <text x="656" y="47" class="d-s d-left">HQ already had the content; overseas sites never got it</text>
+              <rect x="640" y="110" width="430" height="116" class="d-user"/>
+              <rect x="640" y="110" width="430" height="116" class="d-user-i"/>
+              <text x="656" y="142" class="d-t d-left">Shared structure</text>
+              <text x="656" y="163" class="d-s d-left">Page templates · navigation · Tire Finder</text>
+              <text x="656" y="203" class="d-user-t">→ fix once, and every market improves</text>
+            </g>
+          </svg>
+          </div>
+          <figcaption>Figure 2. Tracing symptoms to root causes.</figcaption>
+        </figure>
+        <div class="takeaway">
+          <span class="insight-num">The key insight</span>
+          <p>Markets differ in <strong>what information</strong> buyers need, but the problems lived in the <strong>shared structure</strong>. The answer: <strong>one common structure with localized content</strong>.</p>
+        </div>
+      </section>
+
+      <!-- 04 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="principles">
+        <span class="eyebrow">04</span>
+        <h2>Design Principles</h2>
+        <p>Each finding became a principle that NEXEN&rsquo;s teams can apply to any page, in any market.</p>
+        <ul class="f2p">
+          <li><span class="f2p-from"><b>Features told from the maker&rsquo;s side</b>Specs listed without evidence</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>Benefit + evidence</b>Tie each feature to a use case; cite test conditions and sources</span></li>
+          <li><span class="f2p-from"><b>Page structure differs by country</b>AI can&rsquo;t parse pages reliably</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>One machine-readable template</b>Answer-first summary, semantic HTML, JSON-LD</span></li>
+          <li><span class="f2p-from"><b>Heavy search, dead-end result</b>Many fields on one screen, then a phone number</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>Short, visible steps</b>Progress shown up front, few inputs per step, results linked to dealers</span></li>
+          <li><span class="f2p-from"><b>Menus mirror the org chart</b>Buying and brand evidence are hard to find</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>Navigate by buyer task</b>Menus in journey order, corporate links in the footer</span></li>
+        </ul>
+      </section>
+
+      <!-- 05 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="redesign">
+        <span class="eyebrow">05</span>
+        <h2>Redesign</h2>
+
+        <div class="change">
+          <div class="change-title"><span>01</span><strong>Tire Finder</strong></div>
+          <div class="concept">
+            <div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/tire-finder.gif" alt="Tire Finder prototype (GIF)" data-missing="Tire Finder prototype (GIF) &mdash; upload as nexen/tire-finder.gif"></div>
+            <div class="concept-text">
+              <ul class="ticks">
+                <li>A progress tracker shows every step before the buyer starts</li>
+                <li>Inputs split across steps, with only a few fields on each</li>
+                <li>Results lead straight to dealer inquiry, booking, and reviews</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="change">
+          <div class="change-title"><span>02</span><strong>Homepage &amp; brand page</strong></div>
+          <div class="two-col">
+            <div><span class="compare-label">HOMEPAGE</span><div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/homepage.png" alt="Homepage redesign" data-missing="Homepage redesign &mdash; upload as nexen/homepage.png"></div></div>
+            <div><span class="compare-label">BRAND PAGE</span><div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/nexen/brand-page.png" alt="Brand page redesign" data-missing="Brand page redesign &mdash; upload as nexen/brand-page.png"></div></div>
+          </div>
+          <p style="margin-top:16px"><span class="ph">[One or two sentences: what changed on these pages and why.]</span></p>
+        </div>
+      </section>
+
+      <!-- 06 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="reflection">
+        <span class="eyebrow">06</span>
+        <h2>Outcome &amp; Reflection</h2>
+        <p>The proposal won the <strong>Grand Prize (1st place)</strong> at the NEXEN Tire Industry&ndash;Academia Contest.</p>
+        <h3>What I did as project lead</h3>
+        <ul class="deliverables">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Led 8 teammates across UX/UI, content, and GEO tracks</li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Aligned the three tracks&rsquo; findings and synthesized them into cross-cutting improvement insights</li>
+        </ul>
+        <h3>Reflection</h3>
+        <p>Users who differ don&rsquo;t always need different interfaces. Some differences call for a new structure; others only for localized content. Telling the two apart was the core design decision here.</p>
+        <p>Our evidence came from audits, not buyers. Next, I would test the new Tire Finder with drivers in two contrasting markets to see whether one structure really serves both.</p>
+      </section>
+        </div>
+        <aside class="toc" aria-label="On this page">
+          <nav class="toc-inner glass">
+            <span class="toc-title">On this page</span>
+            <ol>
+              <li><a href="#background"><span>01</span>Background</a></li>
+              <li><a href="#approach"><span>02</span>Approach</a></li>
+              <li><a href="#findings"><span>03</span>Findings</a></li>
+              <li><a href="#principles"><span>04</span>Principles</a></li>
+              <li><a href="#redesign"><span>05</span>Redesign</a></li>
+              <li><a href="#reflection"><span>06</span>Reflection</a></li>
+            </ol>
+          </nav>
+        </aside>
+      </div>
+
+      <a class="next-link glass is-interactive is-lift" href="project-boj.html" data-reveal>
+        <span><span class="meta-label">Next</span><b>BOJ Website UX/UI Redesign</b></span>
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 Yunchae Cho</span>
+      <nav aria-label="Footer">
+        <a href="mailto:clara5713@naver.com">Email</a>
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://drive.google.com/file/d/1BBQ17-YOjaDXYRmVkan-WC8LQe3_So5N/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+      </nav>
+    </footer>
+
+    <script src="assets/site.js"></script>
+  </body>
+</html>

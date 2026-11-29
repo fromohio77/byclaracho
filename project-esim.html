@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VP3X74JS60"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VP3X74JS60');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Redesigning the USIMSA Platform as an On-Trip Companion — Yunchae Cho</title>
+    <meta name="description" content="Case study: turning a one-time eSIM purchase into an on-trip companion for travelers in their 20s and 30s, grounded in a survey (n=371), 15 in-depth interviews, and a journey-based competitor audit.">
+    <!-- apply the saved theme before first paint (no flash) -->
+    <script>try{var t=localStorage.getItem('site-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="icon" type="image/png" href="media/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/glass.css">
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <nav class="nav glass" aria-label="Primary">
+      <a class="nav-brand" href="index.html" aria-label="Yunchae Cho, home"><span class="nav-mark" aria-hidden="true">YC</span><span>Yunchae Cho</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#selected" aria-current="page">Projects</a></li>
+        <li><a href="trajectory.html">Trajectory</a></li>
+        <li><a href="photographs.html">Photos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://drive.google.com/file/d/1BBQ17-YOjaDXYRmVkan-WC8LQe3_So5N/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+      </ul>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+
+    <main class="page page-case has-toc">
+      <a class="back-link" href="index.html#selected"><i class="bi bi-arrow-left" aria-hidden="true"></i>All projects</a>
+      <span class="eyebrow" style="display:block">Case study &middot; Industry&ndash;academia project &middot; UX Research &amp; Service Design</span>
+      <h1 class="page-title">Redesigning the USIMSA Platform<br>as an On-Trip Companion</h1>
+      <p class="lede">USIMSA, Korea&rsquo;s leading travel eSIM brand, is opened once, at checkout, and then forgotten. Through a survey of 371 travelers, 15 interviews, and a journey-based audit of six competitors, we found where travelers in their 20s and 30s struggle most and nobody helps them, and designed three services that keep the app useful from trip planning to the trip home.</p>
+
+      <dl class="meta-grid meta-3 glass" data-reveal>
+        <div><dt class="meta-label">Duration</dt><dd class="meta-value">Mar &ndash; May 2026</dd></div>
+        <div><dt class="meta-label">Team</dt><dd class="meta-value">5 students</dd></div>
+        <div><dt class="meta-label">My role</dt><dd class="meta-value">User &amp; market research &middot; Service planning</dd></div>
+        <div><dt class="meta-label">Methods</dt><dd class="meta-value">Survey &middot; In-depth interviews &middot; Competitive journey audit</dd></div>
+        <div><dt class="meta-label">Tools</dt><dd class="meta-value">Figma</dd></div>
+        <div><dt class="meta-label">Partner</dt><dd class="meta-value">Gadget Korea (USIMSA) &times; Korea University ITS</dd></div>
+      </dl>
+
+      <div class="case-layout">
+        <div class="case-body">
+      <!-- 01 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="background">
+        <span class="eyebrow">01</span>
+        <h2>Background &amp; Problem</h2>
+        <div class="two-col">
+          <div>
+            <h3>Background</h3>
+            <p>Travel eSIMs are growing fast, and travelers in their 20s and 30s choose them for price and convenience. USIMSA leads the Korean market with about a 25% share and more than 7 million cumulative users.</p>
+            <p>But every provider resells the same carrier networks at nearly the same price, so the product itself can&rsquo;t set anyone apart.</p>
+          </div>
+          <div>
+            <h3>Problem</h3>
+            <p>USIMSA is used once, at the moment of purchase. Most customers buy on the web, and the app ranks below competitors&rsquo; in both app stores. After checkout, nothing brings the traveler back, during the trip or for the next one.</p>
+            <p><strong>Key question:</strong> How can USIMSA grow from a one-time purchase into a service travelers keep using before, during, and after their trip?</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="research">
+        <span class="eyebrow">02</span>
+        <h2>Research Approach</h2>
+        <p>We combined four methods so that what travelers said, what they did, and what the market already offered could be compared stage by stage on one journey map.</p>
+        <ul class="stage-map">
+          <li><b>Survey &middot; n = 371</b><span>Purchase timing, brand switching, app use, benefit awareness, and behavior during the trip, among travelers in their 20s and 30s.</span></li>
+          <li><b>In-depth interviews &middot; n = 15</b><span>8 travelers in their 20s and 7 in their 30s, walked through a recent trip from planning to settling costs afterward.</span></li>
+          <li><b>App-store reviews</b><span>Crawled and coded reviews of USIMSA and competitors to find recurring complaints and praised features.</span></li>
+          <li><b>Competitive journey audit</b><span>Mapped every benefit and feature from six eSIM services (Roaming Dokkaebi, Dosirak eSIM, Maltalk, eSIM Easy, Fleet eSIM, Mobi) onto each stage of the trip.</span></li>
+        </ul>
+      </section>
+
+      <!-- 03 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="personas">
+        <span class="eyebrow">03</span>
+        <h2>Who We Designed For</h2>
+        <p>Survey and interview answers split clearly by age. Both groups plan ahead and live on their phones, but they want different things from a travel app, so we built a persona for each.</p>
+
+        <div class="personas">
+          <article class="persona glass">
+            <span class="persona-avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+            <span class="insight-num">Persona A &middot; 20s</span>
+            <strong>The Social Planner</strong>
+            <span class="persona-tag">Travels with friends &middot; tight budget &middot; posts the trip</span>
+            <p>Collects tips from X, YouTube, and Google Maps, then saves them to notes, spreadsheets, and KakaoTalk&rsquo;s &ldquo;send to me.&rdquo; The scattered apps wear them out, and splitting costs with friends afterward means chasing receipts and exchange rates.</p>
+            <p class="persona-task"><i class="bi bi-flag" aria-hidden="true"></i><span><b>Needs:</b> one place for plans, tickets, and shared expenses. Installing the app is what makes them come back.</span></p>
+          </article>
+
+          <article class="persona glass">
+            <span class="persona-avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></span>
+            <span class="insight-num">Persona B &middot; 30s</span>
+            <strong>The Benefit Seeker</strong>
+            <span class="persona-tag">Travels on annual leave &middot; with family or partner &middot; hates waste</span>
+            <p>Switches eSIM brands for a better deal &mdash; 51% of switchers named benefits as the reason &mdash; but rarely knows what an app actually offers. At the airport, they rely on signs or ask staff, and want the logistics settled fast.</p>
+            <p class="persona-task"><i class="bi bi-flag" aria-hidden="true"></i><span><b>Needs:</b> benefits that fit <em>this</em> trip, and quick, reliable guidance through the airport.</span></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="opportunity">
+        <span class="eyebrow">04</span>
+        <h2>Finding the Gap</h2>
+        <p>We laid the six-stage travel journey alongside what competitors offer at each stage and the pain points from our interviews. The biggest opportunity sat where both personas struggle most and no competitor helps: the airport, the departure lounge, and the flight.</p>
+        <figure class="diagram">
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 1080 430" role="img" aria-labelledby="efig-t efig-d">
+            <title id="efig-t">Travel journey, competitor coverage, pain points, and proposed services</title>
+            <desc id="efig-d">Six journey stages from trip prep to after the trip. Competitors cover trip prep and arrival well, but airport, lounge, in-flight, and after-trip stages are thin or empty. The airport-to-in-flight stretch is marked as the main opportunity. Three proposed services span the stages: a benefit cart at trip prep, an airport map with timer and offline guide from airport to arrival, and a trip-based digital wallet across the whole journey.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#8a8a8a" stroke-width="1.4"/></marker>
+              <marker id="ah-pain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#c0606b" stroke-width="1.4"/></marker>
+            </defs>
+            <text x="20" y="70" class="d-lane">JOURNEY</text>
+            <rect x="150" y="40" width="140" height="58" class="d-box"/>
+            <rect x="150" y="40" width="22" height="22" class="d-tag"/><text x="161" y="55.5" class="d-tagt">A</text>
+            <text x="225.0" y="77" class="d-t">Trip prep</text>
+            <line x1="291" y1="69" x2="301" y2="69" class="d-line" marker-end="url(#ah)"/>
+            <rect x="302" y="40" width="140" height="58" class="d-box"/>
+            <rect x="302" y="40" width="22" height="22" class="d-tag"/><text x="313" y="55.5" class="d-tagt">B</text>
+            <text x="377.0" y="69" class="d-t">Airport &amp;</text><text x="377.0" y="86" class="d-t">check-in</text>
+            <line x1="443" y1="69" x2="453" y2="69" class="d-line" marker-end="url(#ah)"/>
+            <rect x="454" y="40" width="140" height="58" class="d-box"/>
+            <rect x="454" y="40" width="22" height="22" class="d-tag"/><text x="465" y="55.5" class="d-tagt">C</text>
+            <text x="529.0" y="69" class="d-t">Departure</text><text x="529.0" y="86" class="d-t">lounge</text>
+            <line x1="595" y1="69" x2="605" y2="69" class="d-line" marker-end="url(#ah)"/>
+            <rect x="606" y="40" width="140" height="58" class="d-box"/>
+            <rect x="606" y="40" width="22" height="22" class="d-tag"/><text x="617" y="55.5" class="d-tagt">D</text>
+            <text x="681.0" y="77" class="d-t">In flight</text>
+            <line x1="747" y1="69" x2="757" y2="69" class="d-line" marker-end="url(#ah)"/>
+            <rect x="758" y="40" width="140" height="58" class="d-box"/>
+            <rect x="758" y="40" width="22" height="22" class="d-tag"/><text x="769" y="55.5" class="d-tagt">E</text>
+            <text x="833.0" y="69" class="d-t">Arrival &amp;</text><text x="833.0" y="86" class="d-t">on the trip</text>
+            <line x1="899" y1="69" x2="909" y2="69" class="d-line" marker-end="url(#ah)"/>
+            <rect x="910" y="40" width="140" height="58" class="d-box"/>
+            <rect x="910" y="40" width="22" height="22" class="d-tag"/><text x="921" y="55.5" class="d-tagt">F</text>
+            <text x="985.0" y="69" class="d-t">After</text><text x="985.0" y="86" class="d-t">the trip</text>
+            <text x="20" y="134" class="d-lane">COMPETITOR</text><text x="20" y="150" class="d-lane">COVERAGE</text>
+            <rect x="170" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <rect x="205" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <rect x="240" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <text x="220.0" y="160" class="d-s">High</text>
+            <rect x="322" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <rect x="357" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <rect x="392" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <text x="372.0" y="160" class="d-s">Medium</text>
+            <rect x="474" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <rect x="509" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <rect x="544" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <text x="524.0" y="160" class="d-s">Low</text>
+            <rect x="626" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <rect x="661" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <rect x="696" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <text x="676.0" y="160" class="d-s">None</text>
+            <rect x="778" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <rect x="813" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <rect x="848" y="132" width="30" height="10" rx="2" class="d-cov-on"/>
+            <text x="828.0" y="160" class="d-s">High</text>
+            <rect x="930" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <rect x="965" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <rect x="1000" y="132" width="30" height="10" rx="2" class="d-cov-off"/>
+            <text x="980.0" y="160" class="d-s">None</text>
+            <rect x="298" y="28" width="452" height="142" rx="6" class="d-opp"/>
+            <text x="524.0" y="20" class="d-opp-t">OPPORTUNITY · high need, low coverage</text>
+            <line x1="220.0" y1="214" x2="220.0" y2="170" class="d-dash d-pain-l" marker-end="url(#ah-pain)"/>
+            <rect x="150" y="216" width="140" height="48" class="d-pain"/>
+            <circle cx="165" cy="240" r="7" class="d-pain-i"/><text x="165" y="244" class="d-pain-x">!</text>
+            <text x="178" y="236" class="d-pain-t d-small">Info scattered</text><text x="178" y="252" class="d-pain-t d-small">across many apps</text>
+            <line x1="372.0" y1="214" x2="372.0" y2="170" class="d-dash d-pain-l" marker-end="url(#ah-pain)"/>
+            <rect x="302" y="216" width="140" height="48" class="d-pain"/>
+            <circle cx="317" cy="240" r="7" class="d-pain-i"/><text x="317" y="244" class="d-pain-x">!</text>
+            <text x="330" y="236" class="d-pain-t d-small">Can&#8217;t find</text><text x="330" y="252" class="d-pain-t d-small">desks and gates</text>
+            <line x1="524.0" y1="214" x2="524.0" y2="170" class="d-dash d-pain-l" marker-end="url(#ah-pain)"/>
+            <rect x="454" y="216" width="140" height="48" class="d-pain"/>
+            <circle cx="469" cy="240" r="7" class="d-pain-i"/><text x="469" y="244" class="d-pain-x">!</text>
+            <text x="482" y="236" class="d-pain-t d-small">Idle waiting,</text><text x="482" y="252" class="d-pain-t d-small">no guidance</text>
+            <line x1="676.0" y1="214" x2="676.0" y2="170" class="d-dash d-pain-l" marker-end="url(#ah-pain)"/>
+            <rect x="606" y="216" width="140" height="48" class="d-pain"/>
+            <circle cx="621" cy="240" r="7" class="d-pain-i"/><text x="621" y="244" class="d-pain-x">!</text>
+            <text x="634" y="236" class="d-pain-t d-small">Offline, nothing</text><text x="634" y="252" class="d-pain-t d-small">to use</text>
+            <line x1="980.0" y1="214" x2="980.0" y2="170" class="d-dash d-pain-l" marker-end="url(#ah-pain)"/>
+            <rect x="910" y="216" width="140" height="48" class="d-pain"/>
+            <circle cx="925" cy="240" r="7" class="d-pain-i"/><text x="925" y="244" class="d-pain-x">!</text>
+            <text x="938" y="236" class="d-pain-t d-small">Splitting costs</text><text x="938" y="252" class="d-pain-t d-small">by hand</text>
+            <text x="20" y="245" class="d-lane">PAIN POINT</text>
+            <line x1="20" y1="286" x2="1050" y2="286" class="d-rule"/>
+            <text x="20" y="316" class="d-lane">PROPOSED</text><text x="20" y="332" class="d-lane">SERVICES</text>
+            <rect x="150" y="304" width="140" height="30" rx="15" class="d-lane-bar"/>
+            <circle cx="165" cy="319" r="10" class="d-lane-dot"/><text x="165" y="323" class="d-lane-n">1</text>
+            <text x="182" y="323.5" class="d-lane-l">Benefit cart</text>
+            <rect x="302" y="344" width="596" height="30" rx="15" class="d-lane-bar"/>
+            <circle cx="317" cy="359" r="10" class="d-lane-dot"/><text x="317" y="363" class="d-lane-n">2</text>
+            <text x="334" y="363.5" class="d-lane-l">Airport map &#183; timer &#183; offline guide</text>
+            <rect x="150" y="384" width="900" height="30" rx="15" class="d-lane-bar"/>
+            <circle cx="165" cy="399" r="10" class="d-lane-dot"/><text x="165" y="403" class="d-lane-n">3</text>
+            <text x="182" y="403.5" class="d-lane-l">Trip-based digital wallet</text>
+          </svg>
+          </div>
+          <figcaption>Figure 1. Where the 2030 travel journey breaks down, and where each proposed service steps in. Coverage is a qualitative rating from our audit of six competitors.</figcaption>
+        </figure>
+        <details class="disclosure" style="margin-top:16px">
+          <summary>Full CDJ analysis <span class="summary-hint">Behaviors &middot; Pain points &amp; needs, by stage and age</span></summary>
+          <div class="disclosure-body">
+            <div class="two-col">
+              <div><span class="compare-label">BEHAVIORS BY STAGE</span><div class="figure"><a href="https://raw.githubusercontent.com/fromohio77/portfolio/9d1dd866b67e1fafa477eb42b8365282390682b0/behavior_usimsa.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/9d1dd866b67e1fafa477eb42b8365282390682b0/behavior_usimsa.png" alt="Customer decision journey: what travelers in their 20s and 30s do at each of seven stages, from trip prep to trip end" data-missing="CDJ behaviors &mdash; upload as esim/cdj-behaviors.png"></a></div></div>
+              <div><span class="compare-label">PAIN POINTS &amp; NEEDS BY STAGE</span><div class="figure"><a href="https://github.com/fromohio77/portfolio/blob/9d1dd866b67e1fafa477eb42b8365282390682b0/needs_usimsa.png?" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/9d1dd866b67e1fafa477eb42b8365282390682b0/needs_usimsa.png" alt="Customer decision journey: pain points by age group and the resulting needs at each stage" data-missing="CDJ pain points &amp; needs &mdash; upload as esim/cdj-pain-needs.png"></a></div></div>
+            </div>
+          </div>
+        </details>
+        <div class="takeaway">
+          <span class="insight-num">Why the airport</span>
+          <p>The airport combines <strong>time pressure with missing information</strong>, and every traveler passes through it. A service that helps there gives USIMSA a reason to be opened on the day of travel, not just on the day of purchase.</p>
+        </div>
+      </section>
+
+      <!-- 05 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="principles">
+        <span class="eyebrow">05</span>
+        <h2>Design Principles</h2>
+        <p>We grouped the needs we found into four core values, and checked every feature against them.</p>
+        <figure class="diagram">
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 1100 296" role="img" aria-labelledby="cvfig-t">
+            <title id="cvfig-t">Customer needs grouped into four core values, Personalized, Light, Guided, and Instant, each leading to a strategic direction.</title>
+            <defs><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#8a8a8a" stroke-width="1.4"/></marker></defs>
+            <text x="20" y="52" class="d-lane">NEEDS</text>
+            <text x="20" y="128" class="d-lane">CORE</text><text x="20" y="146" class="d-lane">VALUE</text>
+            <text x="20" y="246" class="d-lane">DIRECTION</text>
+            <rect x="140" y="14" width="224" height="66" class="d-box"/>
+            <text x="252" y="52" class="d-t">Benefits that fit my trip</text>
+            <line x1="252" y1="82" x2="252" y2="104" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="140" y="108" width="224" height="46" rx="23" class="d-val-bg"/><text x="252" y="137" class="d-val">Personalized</text>
+            <text x="252" y="178" class="d-s" font-style="italic">“Made for my trip”</text>
+            <line x1="252" y1="190" x2="252" y2="212" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="140" y="216" width="224" height="66" class="d-user"/><rect x="140" y="216" width="224" height="66" class="d-user-i"/>
+            <text x="252" y="244" class="d-t">Tailor benefits and services</text><text x="252" y="264" class="d-t">to each traveler</text>
+            <rect x="380" y="14" width="224" height="66" class="d-box"/>
+            <text x="492" y="42" class="d-t">One place for trip info</text><text x="492" y="62" class="d-t">Easy cost-splitting & sharing</text>
+            <line x1="492" y1="82" x2="492" y2="104" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="380" y="108" width="224" height="46" rx="23" class="d-val-bg"/><text x="492" y="137" class="d-val">Light</text>
+            <text x="492" y="178" class="d-s" font-style="italic">“Make a complex trip light”</text>
+            <line x1="492" y1="190" x2="492" y2="212" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="380" y="216" width="224" height="66" class="d-user"/><rect x="380" y="216" width="224" height="66" class="d-user-i"/>
+            <text x="492" y="244" class="d-t">Rebuild scattered info</text><text x="492" y="264" class="d-t">around the itinerary</text>
+            <rect x="620" y="14" width="224" height="66" class="d-box"/>
+            <text x="732" y="42" class="d-t">Routes through the airport</text><text x="732" y="62" class="d-t">Where facilities are</text>
+            <line x1="732" y1="82" x2="732" y2="104" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="620" y="108" width="224" height="46" rx="23" class="d-val-bg"/><text x="732" y="137" class="d-val">Guided</text>
+            <text x="732" y="178" class="d-s" font-style="italic">“Never lost”</text>
+            <line x1="732" y1="190" x2="732" y2="212" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="620" y="216" width="224" height="66" class="d-user"/><rect x="620" y="216" width="224" height="66" class="d-user-i"/>
+            <text x="732" y="244" class="d-t">Lead travelers through</text><text x="732" y="264" class="d-t">each stage of the trip</text>
+            <rect x="860" y="14" width="224" height="66" class="d-box"/>
+            <text x="972" y="42" class="d-t">Local info, right away</text><text x="972" y="62" class="d-t">Use of waiting & flight time</text>
+            <line x1="972" y1="82" x2="972" y2="104" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="860" y="108" width="224" height="46" rx="23" class="d-val-bg"/><text x="972" y="137" class="d-val">Instant</text>
+            <text x="972" y="178" class="d-s" font-style="italic">“No waiting”</text>
+            <line x1="972" y1="190" x2="972" y2="212" class="d-line" marker-end="url(#ahv)"/>
+            <rect x="860" y="216" width="224" height="66" class="d-user"/><rect x="860" y="216" width="224" height="66" class="d-user-i"/>
+            <text x="972" y="244" class="d-t">Turn information into action</text><text x="972" y="264" class="d-t">the moment it’s seen</text>
+          </svg>
+          </div>
+          <figcaption>Figure 2. From customer needs to four core values, and the direction each one sets.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 06 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="concepts">
+        <span class="eyebrow">06</span>
+        <h2>Service Concepts</h2>
+        <div class="change">
+          <div class="change-title"><span>01</span><strong>Benefit cart &middot; Personalized</strong></div>
+          <div class="concept">
+            <div class="figure"><img loading="lazy" decoding="async" src="https://github.com/fromohio77/portfolio/blob/dcb5f3f5ea2b1a495d786ccca4e6d2a36d1b503a/Personalized_Cart.png?raw=true" alt="Benefit cart UI flow: country, plan, benefit cart, payment" data-missing="Benefit cart UI flow &mdash; upload as esim/benefit-cart.png"></div>
+            <div class="concept-text">
+              <blockquote>&ldquo;Even when there are benefits, I can&rsquo;t use them if they don&rsquo;t match my itinerary.&rdquo;<cite>30s, office worker</cite></blockquote>
+              <p>Travelers can now choose destination-specific benefits, such as shopping coupons or airport transfers, alongside USIMSA&rsquo;s default perks, increasing benefit awareness beyond competitors&rsquo; fixed bundles.</p>
+              <ul class="ticks">
+                <li>Added as step 4 of checkout: country &rarr; plan &rarr; <b>benefit cart</b> &rarr; payment</li>
+                <li>Number of picks scales with plan price, encouraging natural upselling</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="change">
+          <div class="change-title"><span>02</span><strong>Airport map, timer &amp; offline guide &middot; Guided, Instant</strong></div>
+          <div class="concept">
+            <div class="figure"><img loading="lazy" decoding="async" src="https://github.com/fromohio77/portfolio/blob/dcb5f3f5ea2b1a495d786ccca4e6d2a36d1b503a/Airport%20map.png?raw=true" alt="Airport map UI flow: route from check-in to gate, departure-lounge curation, and in-flight guide" data-missing="Airport map UI flow &mdash; upload as esim/airport-map.png"></div>
+            <div class="concept-text">
+              <blockquote>&ldquo;There are so many terminals that I end up grabbing staff to ask every time. I wish something would just take me there.&rdquo;<cite>20s, student</cite></blockquote>
+              <p>Built on the flight registered in &ldquo;My trip,&rdquo; the map guides the traveler through every stage from check-in to arrival.</p>
+              <ul class="ticks">
+                <li><b>Check-in:</b> shortest route from check-in desk through security to the gate</li>
+                <li><b>Timer widget:</b> time left until boarding, from the road to takeoff</li>
+                <li><b>Departure lounge:</b> shops, food, and USIMSA partner offers that fit the time left and the gate</li>
+                <li><b>In flight:</b> an offline city guide that opens when airplane mode turns on</li>
+                <li><b>Arrival:</b> local airport facilities and transport options to the city</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="change">
+          <div class="change-title"><span>03</span><strong>Trip-based digital wallet &middot; Light</strong></div>
+          <div class="concept">
+            <div class="figure"><img loading="lazy" decoding="async" src="https://github.com/fromohio77/portfolio/blob/dcb5f3f5ea2b1a495d786ccca4e6d2a36d1b503a/trip_digital_wallet.png?raw=true" alt="Digital wallet UI flow: itinerary with tickets, shared budget, and saved links" data-missing="Digital wallet UI flow &mdash; upload as esim/digital-wallet.png"></div>
+            <div class="concept-text">
+              <blockquote>&ldquo;As the one settling up, I worry about forgetting something. As the one paying back, I can&rsquo;t tell what each charge was for.&rdquo;<cite>20s, student</cite></blockquote>
+              <p>A new &ldquo;My trip&rdquo; tab organizes everything around the itinerary, so the app is useful long before departure and after the traveler returns.</p>
+              <ul class="ticks">
+                <li>Tickets and vouchers attached to each day, surfaced when they&rsquo;re needed</li>
+                <li>Shared budget with daily and total spending, split among invited companions</li>
+                <li>Blog and social links archived under the day they belong to</li>
+                <li>Inviting companions brings new users into the app</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="insight-num">What to build first</span>
+          <p>We scored each feature on customer value, journey coverage, and feasibility. The airport map solved the most painful moment but depended on outside airport data, so we recommended starting with the <strong>itinerary and shared budget</strong>: easy to build, and a reason to install the app before the trip even starts.</p>
+        </div>
+      </section>
+
+      <!-- 07 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="reflection">
+        <span class="eyebrow">07</span>
+        <h2>My Contribution &amp; Reflection</h2>
+        <h3 style="margin-top:0">What I did</h3>
+        <ul class="deliverables">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Market research: analyzed the eSIM market and audited six competitors&rsquo; benefits stage by stage across the travel journey</li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>User research: ran the survey (n&nbsp;=&nbsp;371) and in-depth interviews (n&nbsp;=&nbsp;15), and synthesized them into personas and journey pain points</li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Service planning: defined the opportunity area and core values, and planned the three service concepts and their features</li>
+        </ul>
+        <h3>Reflection</h3>
+        <p>The brief was framed as a business problem: retention and lock-in. Working through it showed me that retention follows usefulness. Travelers don&rsquo;t return to an app because it has more perks; they return when it helps at the moment they are stuck. Placing interview pain points and competitor coverage on the same journey made those moments visible.</p>
+        <p>The project stopped at the concept stage. Next, I would prototype the airport map and test it in a real terminal, measuring whether guidance actually shortens the walk to the gate. I would also check whether the age-based personas hold up, or whether travel style (solo vs. group, planned vs. spontaneous) separates travelers better.</p>
+      </section>
+        </div>
+        <aside class="toc" aria-label="On this page">
+          <nav class="toc-inner glass">
+            <span class="toc-title">On this page</span>
+            <ol>
+              <li><a href="#background"><span>01</span>Background</a></li>
+              <li><a href="#research"><span>02</span>Research</a></li>
+              <li><a href="#personas"><span>03</span>Personas</a></li>
+              <li><a href="#opportunity"><span>04</span>Finding the gap</a></li>
+              <li><a href="#principles"><span>05</span>Principles</a></li>
+              <li><a href="#concepts"><span>06</span>Concepts</a></li>
+              <li><a href="#reflection"><span>07</span>Reflection</a></li>
+            </ol>
+          </nav>
+        </aside>
+      </div>
+
+      <a class="next-link glass is-interactive is-lift" href="project-boj.html" data-reveal>
+        <span><span class="meta-label">Next</span><b>BOJ Web Interface Redesign</b></span>
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 Yunchae Cho</span>
+      <nav aria-label="Footer">
+        <a href="mailto:clara5713@naver.com">Email</a>
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://drive.google.com/file/d/1BBQ17-YOjaDXYRmVkan-WC8LQe3_So5N/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+      </nav>
+    </footer>
+
+    <script src="assets/site.js"></script>
+  </body>
+</html>

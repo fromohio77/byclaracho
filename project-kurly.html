@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VP3X74JS60"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VP3X74JS60');
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Expiry-Aware Inventory for Fresh Food — Yunchae Cho</title>
+    <meta name="description" content="Case study: designing an expiry-based inventory, shipping, and disposal system for a fresh-grocery delivery service.">
+    <!-- apply the saved theme before first paint (no flash) -->
+    <script>try{var t=localStorage.getItem('site-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="icon" type="image/png" href="media/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/glass.css">
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <nav class="nav glass" aria-label="Primary">
+      <a class="nav-brand" href="index.html" aria-label="Yunchae Cho, home"><span class="nav-mark" aria-hidden="true">YC</span><span>Yunchae Cho</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#selected" aria-current="page">Projects</a></li>
+        <li><a href="trajectory.html">Trajectory</a></li>
+        <li><a href="photographs.html">Photos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://drive.google.com/file/d/1BBQ17-YOjaDXYRmVkan-WC8LQe3_So5N/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></li>
+      </ul>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+    </nav>
+
+    <main class="page page-case has-toc">
+      <a class="back-link" href="index.html#selected"><i class="bi bi-arrow-left" aria-hidden="true"></i>All projects</a>
+      <span class="eyebrow" style="display:block">Case study &middot; Course project &middot; Information System Design</span>
+      <h1 class="page-title">Expiry-Aware Inventory<br>for Fresh Food</h1>
+      <p class="lede">Fresh groceries spoil in days, and the same product sits in the warehouse in batches with different expiry dates. For a Market Kurly&ndash;style dawn-delivery service, we designed a system that tracks every batch, ships the soonest-to-expire stock first, discounts items as they near expiry, and records every disposal. We took it from requirements and data model through decision rules to working SQL and an admin dashboard.</p>
+
+      <dl class="meta-grid meta-3 glass" data-reveal>
+        <div><dt class="meta-label">Duration</dt><dd class="meta-value">Mar &ndash; Jun 2026</span></dd></div>
+        <div><dt class="meta-label">Team</dt><dd class="meta-value">3 students</dd></div>
+        <div><dt class="meta-label">My role</dt><dd class="meta-value">ER Modeling, Dashboard Design</dd></div>
+        <div><dt class="meta-label">Methods</dt><dd class="meta-value">Requirements analysis &middot; DFD &middot; ER modeling &middot; Normalization &middot; Decision tables</dd></div>
+        <div><dt class="meta-label">Tools</dt><dd class="meta-value">MySQL Workbench</dd></div>
+        <div><dt class="meta-label">Context</dt><dd class="meta-value">Information System Design course, Korea University</dd></div>
+      </dl>
+
+      <div class="case-layout">
+        <div class="case-body">
+      <!-- 01 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="background">
+        <span class="eyebrow">01</span>
+        <h2>Background &amp; Problem</h2>
+        <div class="two-col">
+          <div>
+            <h3>Background</h3>
+            <p>Dawn and same-day delivery have moved fresh groceries online. Services like Market Kurly promise produce, dairy, and meat that are only days from expiry, so every day in the warehouse counts.</p>
+          </div>
+          <div>
+            <h3>Problem</h3>
+            <p>Short shelf lives cause both stockouts and waste. Counting units per product isn&rsquo;t enough: 75 strawberries may be 30 that expire tomorrow and 45 that last three more days. Every unit thrown away adds disposal cost and environmental harm.</p>
+            <p><strong>Key question:</strong> How can one system manage expiry dates, stock, shipments, and disposals together, so near-expiry stock leaves the warehouse before it spoils?</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="requirements">
+        <span class="eyebrow">02</span>
+        <h2>Requirements</h2>
+        <p>We split the requirements by who acts: what the warehouse manager needs to see and record, and what the system must decide on its own.</p>
+        <ul class="stage-map">
+          <li><b>R1 &middot; Manager</b><span>See current stock and expiry dates per product, to spot shortages and items at risk.</span></li>
+          <li><b>R2 &middot; Manager</b><span>See a list of near-expiry items, which the system flags once they fall within a set number of days.</span></li>
+          <li><b>R3 &middot; Manager</b><span>Record and review disposals with quantity, reason, and date.</span></li>
+          <li><b>R4 &middot; System</b><span>When a shipment request comes in, check whether enough usable stock exists.</span></li>
+          <li><b>R5 &middot; System</b><span>Ship from the batch closest to expiry first (FEFO), and log each shipment.</span></li>
+          <li><b>R6 &middot; System</b><span>Apply preset discounts to near-expiry items automatically, and show the manager which items are discounted.</span></li>
+        </ul>
+        <h3>Scope</h3>
+        <div class="two-col">
+          <div>
+            <p style="margin-top:0"><strong>The system does</strong></p>
+            <ul class="ticks">
+              <li>Track stock and expiry by batch</li>
+              <li>Check shippable stock for each order</li>
+              <li>Ship the soonest-to-expire batch first</li>
+              <li>Set discounts by days left and stock</li>
+              <li>Log disposals and surface items often wasted</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin-top:0"><strong>The system does not</strong></p>
+            <ul class="ticks ticks-x">
+              <li>Manage suppliers or create purchase orders</li>
+              <li>Optimize delivery routes</li>
+              <li>Give personalized coupons to customers</li>
+              <li>Forecast demand with AI</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="design">
+        <span class="eyebrow">03</span>
+        <h2>System Design</h2>
+        <h3 style="margin-top:0">How data moves</h3>
+        <p>The data flow diagram links four processes (order, payment, inventory, and shipping) to the customer, payment gateway, and shipping provider. Inventory management sits at the center: it answers stock requests with pickable stock, reads expiry dates and stock levels, and writes disposal records.</p>
+        <div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/kurly/dfd.png" alt="Data flow diagram with four processes: process order, handle payment, manage inventory, and ship order" data-missing="Data flow diagram &mdash; upload as kurly/dfd.png"></div>
+
+        <h3>How data is stored</h3>
+        <p>Seven entities: Admin, Product, Discount policy, Inventory, Shipment request, Shipment, and Disposal.</p>
+        <div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/kurly/erd.png" alt="ER diagram of seven entities: admin, product, discount policy, inventory, shipment request, shipment, disposal" data-missing="ER diagram &mdash; upload as kurly/erd.png"></div>
+
+        <div class="insights two-up">
+          <div class="insight glass"><span class="insight-num">Decision 1</span><strong>Track batches, not products</strong><p>Each Inventory row is one received batch with its own expiry date and remaining quantity. Without batches, FEFO and expiry-based discounts can&rsquo;t be computed.</p></div>
+          <div class="insight glass"><span class="insight-num">Decision 2</span><strong>Keep request and shipment apart</strong><p>One request can be filled from several batches, so a Shipment request (with status <em>Pending / Complete / Unavailable</em>) links to one or more Shipment rows.</p></div>
+        </div>
+      </section>
+
+      <!-- 04 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="normalization">
+        <span class="eyebrow">04</span>
+        <h2>Normalization</h2>
+        <p>We normalized the schema step by step to Third Normal Form so that a price or discount changes in one place, not in every table that copied it.</p>
+        <ul class="f2p">
+          <li><span class="f2p-from"><b>1NF &middot; Non-atomic value</b>One discount cell held two rules: &ldquo;&le;3 days &rarr; 30%, &le;1 day &rarr; 50%&rdquo;</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>One value per cell</b>Split into a column per threshold</span></li>
+          <li><span class="f2p-from"><b>2NF &middot; Repeating columns</b>Discount columns repeated for each threshold on the product</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>Discount policy table</b>One row per product and threshold</span></li>
+          <li><span class="f2p-from"><b>3NF &middot; Transitive dependency</b>Product name and price copied into Inventory, Request, Shipment, and Disposal</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>Reference by key</b>Those tables keep only the product ID as a foreign key</span></li>
+        </ul>
+        <details class="disclosure">
+          <summary>Final relation schema <span class="summary-hint">7 tables &middot; <u>PK</u>, <span style="color:#3d74ad">FK</span></span></summary>
+          <div class="table-wrap in-disclosure">
+            <table class="cdj-table compact schema-table">
+              <thead><tr><th scope="col">Table</th><th scope="col">Columns</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Admin</th><td><u>admin_id</u>, name, email, phone, registered_at</td></tr>
+                <tr><th scope="row">Product</th><td><u>product_id</u>, product_name, category, unit_price</td></tr>
+                <tr><th scope="row">Discount policy</th><td><u>policy_id</u>, <span class="fk">product_id</span>, days_left, discount_rate</td></tr>
+                <tr><th scope="row">Inventory</th><td><u>inventory_id</u>, <span class="fk">product_id</span>, received_date, expiration_date, received_qty, current_quantity, unit_cost</td></tr>
+                <tr><th scope="row">Shipment request</th><td><u>request_id</u>, <span class="fk">admin_id</span>, <span class="fk">product_id</span>, request_quantity, requested_at, request_status</td></tr>
+                <tr><th scope="row">Shipment</th><td><u>shipment_id</u>, <span class="fk">request_id</span>, <span class="fk">inventory_id</span>, shipment_quantity, shipped_at</td></tr>
+                <tr><th scope="row">Disposal</th><td><u>disposal_id</u>, <span class="fk">inventory_id</span>, <span class="fk">admin_id</span>, disposal_quantity, disposal_reason, disposal_date, note</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- 05 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="rules">
+        <span class="eyebrow">05</span>
+        <h2>Rules &amp; Logic</h2>
+        <p>Three rules drive the system. We wrote each as a decision table first, so every combination of conditions had a defined outcome, including edge cases like a zero-quantity request or a product whose every batch has expired. Figure 1 shows all three on one sample order.</p>
+        <figure class="diagram">
+          <div class="diagram-scroll">
+          <svg viewBox="0 0 1100 320" role="img" aria-labelledby="krfig-t">
+            <title id="krfig-t">Rule 1 sets price by days left: full price at 4 or more days, 30% off at 3 to 2 days, 50% off at 1 day, disposal at 0. Rule 3 ships 30 units from batch 1, which expires in 1 day, then 10 from batch 2, which expires in 3 days. Rule 2 marks the request complete because 75 usable units cover the 40 requested.</title>
+            <defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#4a84c0" stroke-width="1.4"/></marker></defs>
+            <line x1="450" y1="30" x2="450" y2="246" class="d-rule"/>
+            <line x1="600" y1="30" x2="600" y2="246" class="d-rule"/>
+            <line x1="750" y1="30" x2="750" y2="246" class="d-rule"/>
+            <line x1="900" y1="30" x2="900" y2="246" class="d-rule"/>
+
+            <text x="30" y="58" class="d-lane">RULE 1</text>
+            <text x="30" y="78" class="d-lane-s">Price by days left</text>
+            <rect x="230" y="36" width="220" height="48" class="d-box"/><text x="340" y="65" class="d-t">Full price</text>
+            <rect x="450" y="36" width="300" height="48" class="d-band-30"/><text x="600" y="65" class="d-t">30% off</text>
+            <rect x="750" y="36" width="150" height="48" class="d-band-50"/><text x="825" y="65" class="d-t">50% off</text>
+            <rect x="900" y="36" width="150" height="48" class="d-pain"/><text x="975" y="65" class="d-t" style="fill:#b0505c">Dispose</text>
+            <text x="340" y="104" class="d-s">4+ days left</text>
+            <text x="525" y="104" class="d-s">3</text>
+            <text x="675" y="104" class="d-s">2</text>
+            <text x="825" y="104" class="d-s">1</text>
+            <text x="975" y="104" class="d-s">0 · expires today</text>
+            <line x1="30" y1="124" x2="1070" y2="124" class="d-rule"/>
+
+            <text x="30" y="162" class="d-lane">RULE 3</text>
+            <text x="30" y="182" class="d-lane-s">FEFO picking</text>
+            <text x="30" y="210" class="d-s d-left">Request: 40 strawberries</text>
+            <text x="30" y="227" class="d-s d-left">Sample data, 6 Jun 2026</text>
+            <rect x="465" y="146" width="120" height="56" class="d-batch"/>
+            <text x="525" y="169" class="d-t">Batch #2</text><text x="525" y="189" class="d-s">45 units</text>
+            <rect x="765" y="146" width="120" height="56" class="d-batch-hot"/>
+            <text x="825" y="169" class="d-t">Batch #1</text><text x="825" y="189" class="d-s">30 units</text>
+            <line x1="761" y1="174" x2="591" y2="174" class="d-line d-dash" style="stroke:#4a84c0" marker-end="url(#ahr)"/>
+            <text x="675" y="164" class="d-s">next-closest</text>
+            <text x="825" y="226" class="d-step">① ship all 30</text>
+            <text x="525" y="226" class="d-step">② ship 10 more</text>
+            <line x1="30" y1="246" x2="1070" y2="246" class="d-rule"/>
+
+            <text x="30" y="276" class="d-lane">RULE 2</text>
+            <text x="30" y="296" class="d-lane-s">Ship or not</text>
+            <text x="230" y="279" class="d-t d-left">Usable stock 30 + 45 = 75  ≥  40 requested  →  status: Complete</text>
+            <text x="230" y="300" class="d-s d-left">If usable stock falls short, or every batch has expired, the request is marked Unavailable.</text>
+          </svg>
+          </div>
+          <figcaption>Figure 1. The three rules applied to one strawberry order from our sample data.</figcaption>
+        </figure>
+
+        <details class="disclosure">
+          <summary>Decision tables <span class="summary-hint">3 tables</span></summary>
+          <div class="dt-wrap">
+            <span class="code-title">Table 1 &middot; Discount by days left</span>
+            <div class="table-wrap">
+              <table class="cdj-table compact dt-table">
+                <thead><tr><th scope="col">Conditions / Actions</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Expires today (0 days left)</th><td>N</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+                  <tr><th scope="row">&le; 1 day left</th><td>N</td><td>N</td><td>Y</td><td>&ndash;</td><td>&ndash;</td></tr>
+                  <tr><th scope="row">&le; 3 days left</th><td>N</td><td>Y</td><td>Y</td><td>&ndash;</td><td>&ndash;</td></tr>
+                  <tr><th scope="row">Stock &gt; 0</th><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td></tr>
+                  <tr class="dt-split"><th scope="row">No discount</th><td class="x">X</td><td></td><td></td><td></td><td></td></tr>
+                  <tr><th scope="row">30% off</th><td></td><td class="x">X</td><td></td><td></td><td></td></tr>
+                  <tr><th scope="row">50% off</th><td></td><td></td><td class="x">X</td><td></td><td></td></tr>
+                  <tr><th scope="row">Mark for disposal</th><td></td><td></td><td></td><td class="x">X</td><td class="x">X</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dt-wrap">
+            <span class="code-title">Table 2 &middot; Shipment request</span>
+            <div class="table-wrap">
+              <table class="cdj-table compact dt-table">
+                <thead><tr><th scope="col">Conditions / Actions</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Total stock &ge; requested</th><td>Y</td><td>N</td><td>Y</td><td>N</td><td>&ndash;</td></tr>
+                  <tr><th scope="row">Unexpired stock exists</th><td>Y</td><td>Y</td><td>N</td><td>N</td><td>&ndash;</td></tr>
+                  <tr><th scope="row">Requested quantity &gt; 0</th><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td></tr>
+                  <tr class="dt-split"><th scope="row">Status &rarr; Complete</th><td class="x">X</td><td></td><td></td><td></td><td></td></tr>
+                  <tr><th scope="row">Status &rarr; Unavailable (short stock)</th><td></td><td class="x">X</td><td></td><td class="x">X</td><td></td></tr>
+                  <tr><th scope="row">Status &rarr; Unavailable (all expired)</th><td></td><td></td><td class="x">X</td><td></td><td></td></tr>
+                  <tr><th scope="row">Status &rarr; Unavailable (invalid request)</th><td></td><td></td><td></td><td></td><td class="x">X</td></tr>
+                  <tr><th scope="row">Run FEFO picking</th><td class="x">X</td><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dt-wrap">
+            <span class="code-title">Table 3 &middot; FEFO batch selection</span>
+            <div class="table-wrap">
+              <table class="cdj-table compact dt-table">
+                <thead><tr><th scope="col">Conditions / Actions</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2+ batches of the product</th><td>Y</td><td>Y</td><td>Y</td><td>N</td><td>N</td></tr>
+                  <tr><th scope="row">First batch covers the remainder</th><td>Y</td><td>N</td><td>&ndash;</td><td>Y</td><td>N</td></tr>
+                  <tr><th scope="row">First batch not expired</th><td>Y</td><td>Y</td><td>N</td><td>Y</td><td>Y</td></tr>
+                  <tr class="dt-split"><th scope="row">Ship all from first batch</th><td class="x">X</td><td></td><td></td><td class="x">X</td><td></td></tr>
+                  <tr><th scope="row">Ship part, move to next batch</th><td></td><td class="x">X</td><td></td><td></td><td></td></tr>
+                  <tr><th scope="row">Skip batch, flag for disposal</th><td></td><td></td><td class="x">X</td><td></td><td></td></tr>
+                  <tr><th scope="row">Log shipment, deduct stock</th><td class="x">X</td><td class="x">X</td><td></td><td class="x">X</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="dt-legend">Y = yes &middot; N = no &middot; &ndash; = doesn&rsquo;t matter &middot; X = action runs</p>
+        </details>
+
+        <details class="disclosure">
+          <summary>Pseudocode <span class="summary-hint">3 procedures</span></summary>
+          <span class="code-title">Find near-expiry items and apply discounts</span>
+<pre class="code-block"><code>DO
+  READ TABLE (inventory, product, discount_policy)
+  FIND inventory WHERE expiration_date &gt;= TODAY
+  SET days_left = DATEDIFF(expiration_date, TODAY)
+
+  IF days_left = 0
+    SET action = 'dispose'
+  ELSEIF days_left &lt;= 1
+    SET rate = discount_policy.rate WHERE days_left = 1   // 50%
+  ELSEIF days_left &lt;= 3
+    SET rate = discount_policy.rate WHERE days_left = 3   // 30%
+  ELSE
+    SET rate = 0                                          // no discount
+  END IF
+  PRINT product_name, inventory_id, days_left, rate / action
+UNTIL end of file</code></pre>
+          <span class="code-title">Decide whether a request can ship</span>
+<pre class="code-block"><code>DO
+  READ TABLE (shipment_request, inventory, product)
+  FIND shipment_request WHERE status = 'Pending'
+
+  // usable stock = unexpired batches with units left
+  SET available = SUM(inventory.current_quantity)
+                  WHERE product_id = request.product_id
+                    AND current_quantity &gt; 0
+                    AND expiration_date &gt;= TODAY
+
+  IF request.quantity &lt;= 0
+    UPDATE status = 'Unavailable'                // invalid request
+  ELSEIF available &gt;= request.quantity
+    UPDATE status = 'Complete'
+    CALL FEFO_ship(request_id, product_id, request.quantity)
+  ELSE
+    UPDATE status = 'Unavailable'                // short or expired stock
+  END IF
+UNTIL end of file</code></pre>
+          <span class="code-title">FEFO_ship: closest expiry first</span>
+<pre class="code-block"><code>// FEFO_ship(request_id, product_id, quantity)
+SORT inventory BY expiration_date ASC
+  WHERE product_id = product_id
+    AND current_quantity &gt; 0
+    AND expiration_date &gt;= TODAY
+SET remaining = quantity
+
+FOR EACH batch IN sorted inventory
+  IF remaining &lt;= 0 THEN BREAK
+  SET qty = MIN(batch.current_quantity, remaining)
+  INSERT INTO shipment (request_id, batch.inventory_id, qty, NOW)
+  UPDATE inventory SET current_quantity = current_quantity - qty
+    WHERE inventory_id = batch.inventory_id
+  SET remaining = remaining - qty
+END FOR</code></pre>
+        </details>
+      </section>
+
+      <!-- 06 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="build">
+        <span class="eyebrow">06</span>
+        <h2>Implementation</h2>
+        <p>We had no access to Kurly&rsquo;s internal data, so we built the database in MySQL with sample data designed to trigger every case: near-expiry items, both discount tiers, shippable and short-stock requests, a FEFO shipment split across batches, and one disposal for each reason. Six queries checked the rules against it.</p>
+        <ul class="stage-map">
+          <li><b>Stock by product</b><span>Totals across batches for six products, e.g. strawberries 75, tofu 8.</span></li>
+          <li><b>Near-expiry items</b><span>Five batches within 3 days, soonest first. Tofu expires today.</span></li>
+          <li><b>Automatic discounts</b><span>50% at &le;1 day and 30% at &le;3 days. Strawberries expiring tomorrow drop from &#8361;5,000 to &#8361;2,500.</span></li>
+          <li><b>Can it ship?</b><span>Five requests checked. Milk: 90 requested, 80 in stock, so <em>Unavailable</em>.</span></li>
+          <li><b>FEFO shipment log</b><span>Strawberries 40 &rarr; 30 from the batch expiring 7 Jun, then 10 from 9 Jun. Salad 60 &rarr; 25 + 35.</span></li>
+          <li><b>Disposal log</b><span>Three records: expired, damaged packaging, and failed inspection.</span></li>
+        </ul>
+
+        <details class="disclosure">
+          <summary>SQL queries <span class="summary-hint">6 queries</span></summary>
+          <span class="code-title">1 &middot; Stock by product</span>
+<pre class="code-block"><code>SELECT p.product_name, p.category,
+       SUM(i.current_quantity) AS total_stock
+FROM product p
+JOIN inventory i ON p.product_id = i.product_id
+GROUP BY p.product_id, p.product_name, p.category;</code></pre>
+          <span class="code-title">2 &middot; Near-expiry items (&le; 3 days)</span>
+<pre class="code-block"><code>SELECT p.product_name, i.inventory_id, i.expiration_date,
+       DATEDIFF(i.expiration_date, '2026-06-06') AS days_left,
+       i.current_quantity
+FROM inventory i
+JOIN product p ON i.product_id = p.product_id
+WHERE DATEDIFF(i.expiration_date, '2026-06-06') &lt;= 3
+  AND i.current_quantity &gt; 0
+ORDER BY i.expiration_date;</code></pre>
+          <span class="code-title">3 &middot; Automatic discounts</span>
+<pre class="code-block"><code>SELECT p.product_name, i.inventory_id, i.expiration_date,
+       DATEDIFF(i.expiration_date, '2026-06-06') AS days_left,
+       CASE
+         WHEN DATEDIFF(i.expiration_date, '2026-06-06') &lt;= 1 THEN 0.50
+         WHEN DATEDIFF(i.expiration_date, '2026-06-06') &lt;= 3 THEN 0.30
+         ELSE 0.00
+       END AS discount_rate,
+       p.unit_price AS list_price,
+       p.unit_price * (1 - CASE
+         WHEN DATEDIFF(i.expiration_date, '2026-06-06') &lt;= 1 THEN 0.50
+         WHEN DATEDIFF(i.expiration_date, '2026-06-06') &lt;= 3 THEN 0.30
+         ELSE 0.00
+       END) AS sale_price
+FROM inventory i
+JOIN product p ON i.product_id = p.product_id
+WHERE i.current_quantity &gt; 0
+ORDER BY i.expiration_date;</code></pre>
+          <span class="code-title">4 &middot; Can each request ship?</span>
+<pre class="code-block"><code>SELECT sr.request_id, p.product_name, sr.request_quantity,
+       SUM(i.current_quantity) AS total_stock,
+       CASE WHEN SUM(i.current_quantity) &gt;= sr.request_quantity
+            THEN 'Shippable' ELSE 'Short stock' END AS shippable,
+       sr.request_status
+FROM shipmentrequest sr
+JOIN product p   ON sr.product_id = p.product_id
+JOIN inventory i ON sr.product_id = i.product_id
+GROUP BY sr.request_id, p.product_name,
+         sr.request_quantity, sr.request_status;</code></pre>
+          <span class="code-title">5 &middot; FEFO shipment log</span>
+<pre class="code-block"><code>SELECT s.shipment_id, sr.request_id, p.product_name,
+       i.inventory_id, i.expiration_date,
+       s.shipment_quantity, s.shipped_at
+FROM shipment s
+JOIN shipmentrequest sr ON s.request_id = sr.request_id
+JOIN inventory i        ON s.inventory_id = i.inventory_id
+JOIN product p          ON i.product_id = p.product_id
+ORDER BY sr.request_id, i.expiration_date;</code></pre>
+          <span class="code-title">6 &middot; Disposal log</span>
+<pre class="code-block"><code>SELECT d.disposal_id, p.product_name, i.inventory_id,
+       d.disposal_quantity, d.disposal_reason,
+       d.disposal_date, d.note
+FROM disposal d
+JOIN inventory i ON d.inventory_id = i.inventory_id
+JOIN product p   ON i.product_id = p.product_id
+ORDER BY d.disposal_date;</code></pre>
+        </details>
+
+        <h3>Admin dashboard</h3>
+        <p>The dashboard turns the queries into one screen for the warehouse manager. Four counts sit on top (total stock, near-expiry stock, pending requests, today&rsquo;s disposals), and each panel below answers one requirement.</p>
+        <div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/kurly/dashboard.png" alt="Admin dashboard with stock by product, near-expiry discounts, shipment request status, and disposal log" data-missing="Admin dashboard &mdash; upload as kurly/dashboard.png"></div>
+        <ul class="ticks" style="margin-top:16px">
+          <li><b>Stock by product</b> (R1): totals per product and category</li>
+          <li><b>Near-expiry &amp; discounts</b> (R2, R6): days left in red or amber, with the discount tier as a badge</li>
+          <li><b>Shipment requests</b> (R4, R5): each request&rsquo;s status as Complete, Pending, or Unavailable</li>
+          <li><b>Disposal log</b> (R3): quantity, reason, and date</li>
+        </ul>
+      </section>
+
+      <!-- 07 ------------------------------------------------------------ -->
+      <section class="case-section panel glass" data-reveal id="reflection">
+        <span class="eyebrow">07</span>
+        <h2>Limitations &amp; Reflection</h2>
+        <h3 style="margin-top:0">What I did</h3>
+        <ul class="deliverables">
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span class="ph">[Your contribution 1, e.g. requirements and decision tables]</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span class="ph">[Your contribution 2, e.g. ER model and normalization]</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span class="ph">[Your contribution 3, e.g. dashboard design]</span></li>
+        </ul>
+        <h3>Limitations</h3>
+        <p>The system covers stock, shipping, and disposal only. It doesn&rsquo;t forecast demand, place orders, or plan delivery routes, and it was tested only on sample data. Discount thresholds are fixed by hand, though the disposal log could later be used to tune them per product.</p>
+        <h3>Reflection</h3>
+        <p>Designing the rules before the screens made the dashboard simple: every panel maps to a requirement, and every number is a query we had already tested. Decision tables did the same for edge cases. Listing every combination exposed cases that would otherwise hide behind a generic error, like a request for zero units or a product whose stock had all expired.</p>
+        <p>We designed for a manager we never met. Next, I would watch warehouse staff during an early-morning shift to learn which numbers they actually check first, and test whether the dashboard helps them act on near-expiry stock in time.</p>
+      </section>
+        </div>
+        <aside class="toc" aria-label="On this page">
+          <nav class="toc-inner glass">
+            <span class="toc-title">On this page</span>
+            <ol>
+              <li><a href="#background"><span>01</span>Background</a></li>
+              <li><a href="#requirements"><span>02</span>Requirements</a></li>
+              <li><a href="#design"><span>03</span>System design</a></li>
+              <li><a href="#normalization"><span>04</span>Normalization</a></li>
+              <li><a href="#rules"><span>05</span>Rules &amp; logic</a></li>
+              <li><a href="#build"><span>06</span>Implementation</a></li>
+              <li><a href="#reflection"><span>07</span>Reflection</a></li>
+            </ol>
+          </nav>
+        </aside>
+      </div>
+
+      <a class="next-link glass is-interactive is-lift" href="index.html#selected" data-reveal>
+        <span><span class="meta-label">Next</span><b>Back to all projects</b></span>
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 Yunchae Cho</span>
+      <nav aria-label="Footer">
+        <a href="mailto:clara5713@naver.com">Email</a>
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://drive.google.com/file/d/1BBQ17-YOjaDXYRmVkan-WC8LQe3_So5N/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+      </nav>
+    </footer>
+
+    <script src="assets/site.js"></script>
+  </body>
+</html>
