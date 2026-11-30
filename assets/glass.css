@@ -1389,3 +1389,7 @@ a.card:hover { text-decoration: none; }
 /* eSIM: core-value pills */
 .d-val-bg { fill: #4a84c0; }
 .d-val { fill: #fff; font-size: 17px; font-weight: 700; text-anchor: middle; letter-spacing: 0.01em; }
+
+/* Project grid: 2 x 2 */
+.grid-3.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) { .grid-3.grid-2 { grid-template-columns: 1fr; } }

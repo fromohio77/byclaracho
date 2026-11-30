@@ -11,7 +11,7 @@
     </script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Expiry-Aware Inventory for Fresh Food — Yunchae Cho</title>
+    <title>Expiry-Aware Inventory System for Fresh Food — Yunchae Cho</title>
     <meta name="description" content="Case study: designing an expiry-based inventory, shipping, and disposal system for a fresh-grocery delivery service.">
     <!-- apply the saved theme before first paint (no flash) -->
     <script>try{var t=localStorage.getItem('site-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
@@ -44,11 +44,11 @@
     <main class="page page-case has-toc">
       <a class="back-link" href="index.html#selected"><i class="bi bi-arrow-left" aria-hidden="true"></i>All projects</a>
       <span class="eyebrow" style="display:block">Case study &middot; Course project &middot; Information System Design</span>
-      <h1 class="page-title">Expiry-Aware Inventory<br>for Fresh Food</h1>
+      <h1 class="page-title">Expiry-Aware Inventory System<br>for Fresh Food</h1>
       <p class="lede">Fresh groceries spoil in days, and the same product sits in the warehouse in batches with different expiry dates. For a Market Kurly&ndash;style dawn-delivery service, we designed a system that tracks every batch, ships the soonest-to-expire stock first, discounts items as they near expiry, and records every disposal. We took it from requirements and data model through decision rules to working SQL and an admin dashboard.</p>
 
       <dl class="meta-grid meta-3 glass" data-reveal>
-        <div><dt class="meta-label">Duration</dt><dd class="meta-value">Mar &ndash; Jun 2026</span></dd></div>
+        <div><dt class="meta-label">Duration</dt><dd class="meta-value">Mar &ndash; Jun 2026</dd></div>
         <div><dt class="meta-label">Team</dt><dd class="meta-value">3 students</dd></div>
         <div><dt class="meta-label">My role</dt><dd class="meta-value">ER Modeling, Dashboard Design</dd></div>
         <div><dt class="meta-label">Methods</dt><dd class="meta-value">Requirements analysis &middot; DFD &middot; ER modeling &middot; Normalization &middot; Decision tables</dd></div>
@@ -422,9 +422,9 @@ ORDER BY d.disposal_date;</code></pre>
         <h2>Limitations &amp; Reflection</h2>
         <h3 style="margin-top:0">What I did</h3>
         <ul class="deliverables">
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span class="ph">[Your contribution 1, e.g. requirements and decision tables]</span></li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span class="ph">[Your contribution 2, e.g. ER model and normalization]</span></li>
-          <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span class="ph">[Your contribution 3, e.g. dashboard design]</span></li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Built the ER model: seven entities, with inventory tracked at the batch level</li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Shaped the data every decision rule reads from: batch expiry and quantity</li>
+          <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Designed the admin dashboard</li>
         </ul>
         <h3>Limitations</h3>
         <p>The system covers stock, shipping, and disposal only. It doesn&rsquo;t forecast demand, place orders, or plan delivery routes, and it was tested only on sample data. Discount thresholds are fixed by hand, though the disposal log could later be used to tune them per product.</p>
