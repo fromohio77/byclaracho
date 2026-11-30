@@ -60,8 +60,8 @@
         <div class="case-body">
       <!-- 01 ------------------------------------------------------------ -->
       <section class="case-section panel glass" data-reveal id="background">
-        <span class="eyebrow">01</span>
-        <h2>Background &amp; Problem</h2>
+        <span class="eyebrow">01 &middot; Background</span>
+        <h2>&ldquo;75 strawberries&rdquo; can mean two expiry dates</h2>
         <div class="two-col">
           <div>
             <h3>Background</h3>
@@ -77,8 +77,8 @@
 
       <!-- 02 ------------------------------------------------------------ -->
       <section class="case-section panel glass" data-reveal id="requirements">
-        <span class="eyebrow">02</span>
-        <h2>Requirements</h2>
+        <span class="eyebrow">02 &middot; Requirements</span>
+        <h2>Six requirements, from shelf to shipment</h2>
         <p>We split the requirements by who acts: what the warehouse manager needs to see and record, and what the system must decide on its own.</p>
         <ul class="stage-map">
           <li><b>R1 &middot; Manager</b><span>See current stock and expiry dates per product, to spot shortages and items at risk.</span></li>
@@ -114,26 +114,22 @@
 
       <!-- 03 ------------------------------------------------------------ -->
       <section class="case-section panel glass" data-reveal id="design">
-        <span class="eyebrow">03</span>
-        <h2>System Design</h2>
-        <h3 style="margin-top:0">How data moves</h3>
-        <p>The data flow diagram links four processes (order, payment, inventory, and shipping) to the customer, payment gateway, and shipping provider. Inventory management sits at the center: it answers stock requests with pickable stock, reads expiry dates and stock levels, and writes disposal records.</p>
-        <div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/kurly/dfd.png" alt="Data flow diagram with four processes: process order, handle payment, manage inventory, and ship order" data-missing="Data flow diagram &mdash; upload as kurly/dfd.png"></div>
-
-        <h3>How data is stored</h3>
-        <p>Seven entities: Admin, Product, Discount policy, Inventory, Shipment request, Shipment, and Disposal.</p>
-        <div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/kurly/erd.png" alt="ER diagram of seven entities: admin, product, discount policy, inventory, shipment request, shipment, disposal" data-missing="ER diagram &mdash; upload as kurly/erd.png"></div>
-
-        <div class="insights two-up">
-          <div class="insight glass"><span class="insight-num">Decision 1</span><strong>Track batches, not products</strong><p>Each Inventory row is one received batch with its own expiry date and remaining quantity. Without batches, FEFO and expiry-based discounts can&rsquo;t be computed.</p></div>
-          <div class="insight glass"><span class="insight-num">Decision 2</span><strong>Keep request and shipment apart</strong><p>One request can be filled from several batches, so a Shipment request (with status <em>Pending / Complete / Unavailable</em>) links to one or more Shipment rows.</p></div>
+        <span class="eyebrow">03 &middot; System design</span>
+        <h2>Modeled stock by expiry batch</h2>
+        <p>Seven entities, with inventory tracked at the batch level.</p>
+        <div class="concept">
+          <div class="figure"><a href="assets/kurly/erd.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/kurly/erd.png" alt="ER diagram of seven entities: admin, product, discount policy, inventory, shipment request, shipment, disposal"></a></div>
+          <div class="insights" style="grid-template-columns:1fr">
+            <div class="insight glass"><span class="insight-num">Decision 1</span><strong>One row per batch</strong><p>A product row can&rsquo;t hold two expiry dates: 75 strawberries may be 30 expiring tomorrow and 45 in three days.</p></div>
+            <div class="insight glass"><span class="insight-num">Decision 2</span><strong>Requests &ne; shipments</strong><p>A 40-unit order can span two batches, so each pull gets its own row, traceable back to its expiry date.</p></div>
+          </div>
         </div>
       </section>
 
       <!-- 04 ------------------------------------------------------------ -->
       <section class="case-section panel glass" data-reveal id="normalization">
-        <span class="eyebrow">04</span>
-        <h2>Normalization</h2>
+        <span class="eyebrow">04 &middot; Normalization</span>
+        <h2>Seven tables in third normal form</h2>
         <p>We normalized the schema step by step to Third Normal Form so that a price or discount changes in one place, not in every table that copied it.</p>
         <ul class="f2p">
           <li><span class="f2p-from"><b>1NF &middot; Non-atomic value</b>One discount cell held two rules: &ldquo;&le;3 days &rarr; 30%, &le;1 day &rarr; 50%&rdquo;</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="f2p-to"><b>One value per cell</b>Split into a column per threshold</span></li>
@@ -161,8 +157,8 @@
 
       <!-- 05 ------------------------------------------------------------ -->
       <section class="case-section panel glass" data-reveal id="rules">
-        <span class="eyebrow">05</span>
-        <h2>Rules &amp; Logic</h2>
+        <span class="eyebrow">05 &middot; Rules &amp; logic</span>
+        <h2>Three rules set the price, the ship call, and the batch</h2>
         <p>Three rules drive the system. We wrote each as a decision table first, so every combination of conditions had a defined outcome, including edge cases like a zero-quantity request or a product whose every batch has expired. Figure 1 shows all three on one sample order.</p>
         <figure class="diagram">
           <div class="diagram-scroll">
@@ -328,8 +324,8 @@ END FOR</code></pre>
 
       <!-- 06 ------------------------------------------------------------ -->
       <section class="case-section panel glass" data-reveal id="build">
-        <span class="eyebrow">06</span>
-        <h2>Implementation</h2>
+        <span class="eyebrow">06 &middot; Implementation</span>
+        <h2>SQL-tested rules and an admin dashboard</h2>
         <p>We had no access to Kurly&rsquo;s internal data, so we built the database in MySQL with sample data designed to trigger every case: near-expiry items, both discount tiers, shippable and short-stock requests, a FEFO shipment split across batches, and one disposal for each reason. Six queries checked the rules against it.</p>
         <ul class="stage-map">
           <li><b>Stock by product</b><span>Totals across batches for six products, e.g. strawberries 75, tofu 8.</span></li>
@@ -407,7 +403,7 @@ ORDER BY d.disposal_date;</code></pre>
 
         <h3>Admin dashboard</h3>
         <p>The dashboard turns the queries into one screen for the warehouse manager. Four counts sit on top (total stock, near-expiry stock, pending requests, today&rsquo;s disposals), and each panel below answers one requirement.</p>
-        <div class="figure"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/fromohio77/portfolio/main/kurly/dashboard.png" alt="Admin dashboard with stock by product, near-expiry discounts, shipment request status, and disposal log" data-missing="Admin dashboard &mdash; upload as kurly/dashboard.png"></div>
+        <div class="figure"><img loading="lazy" decoding="async" src="assets/kurly/dashboard.jpg" alt="Admin dashboard with stock by product, near-expiry discounts, shipment request status, and disposal log" data-missing="Admin dashboard &mdash; upload as kurly/dashboard.png"></div>
         <ul class="ticks" style="margin-top:16px">
           <li><b>Stock by product</b> (R1): totals per product and category</li>
           <li><b>Near-expiry &amp; discounts</b> (R2, R6): days left in red or amber, with the discount tier as a badge</li>
@@ -418,8 +414,8 @@ ORDER BY d.disposal_date;</code></pre>
 
       <!-- 07 ------------------------------------------------------------ -->
       <section class="case-section panel glass" data-reveal id="reflection">
-        <span class="eyebrow">07</span>
-        <h2>Limitations &amp; Reflection</h2>
+        <span class="eyebrow">07 &middot; Reflection</span>
+        <h2>Rules first, screens second</h2>
         <h3 style="margin-top:0">What I did</h3>
         <ul class="deliverables">
           <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Built the ER model: seven entities, with inventory tracked at the batch level</li>
