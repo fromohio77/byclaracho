@@ -1393,3 +1393,10 @@ a.card:hover { text-decoration: none; }
 /* Project grid: 2 x 2 */
 .grid-3.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 720px) { .grid-3.grid-2 { grid-template-columns: 1fr; } }
+
+/* Small horizontal boxes (eSIM research methods) */
+.mini-boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.mini-boxes li { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 14px; border-radius: var(--r-md); background: var(--field); box-shadow: inset 0 0 0 1px var(--line); }
+.mini-boxes b { font-size: 15.5px; font-weight: 650; color: var(--ink); }
+.mini-boxes span { font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 720px) { .mini-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
