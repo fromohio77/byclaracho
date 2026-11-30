@@ -80,13 +80,13 @@
         <span class="eyebrow">02 &middot; Requirements</span>
         <h2>Six requirements, from shelf to shipment</h2>
         <p>We split the requirements by who acts: what the warehouse manager needs to see and record, and what the system must decide on its own.</p>
-        <ul class="stage-map">
-          <li><b>R1 &middot; Manager</b><span>See current stock and expiry dates per product, to spot shortages and items at risk.</span></li>
-          <li><b>R2 &middot; Manager</b><span>See a list of near-expiry items, which the system flags once they fall within a set number of days.</span></li>
-          <li><b>R3 &middot; Manager</b><span>Record and review disposals with quantity, reason, and date.</span></li>
-          <li><b>R4 &middot; System</b><span>When a shipment request comes in, check whether enough usable stock exists.</span></li>
-          <li><b>R5 &middot; System</b><span>Ship from the batch closest to expiry first (FEFO), and log each shipment.</span></li>
-          <li><b>R6 &middot; System</b><span>Apply preset discounts to near-expiry items automatically, and show the manager which items are discounted.</span></li>
+        <ul class="mini-boxes cols-3">
+          <li><em>R1 &middot; Manager</em><b>See stock &amp; expiry</b><span>Per product, to spot shortages and risk</span></li>
+          <li><em>R2 &middot; Manager</em><b>See near-expiry items</b><span>Flagged within a set number of days</span></li>
+          <li><em>R3 &middot; Manager</em><b>Log disposals</b><span>Quantity, reason, and date</span></li>
+          <li class="is-sys"><em>R4 &middot; System</em><b>Check stock per order</b><span>Enough usable stock to ship?</span></li>
+          <li class="is-sys"><em>R5 &middot; System</em><b>Ship FEFO</b><span>Soonest-to-expire batch first, logged</span></li>
+          <li class="is-sys"><em>R6 &middot; System</em><b>Auto-discount</b><span>Preset tiers for near-expiry items</span></li>
         </ul>
         <h3>Scope</h3>
         <div class="two-col">
@@ -327,13 +327,13 @@ END FOR</code></pre>
         <span class="eyebrow">06 &middot; Implementation</span>
         <h2>SQL-tested rules and an admin dashboard</h2>
         <p>We had no access to Kurly&rsquo;s internal data, so we built the database in MySQL with sample data designed to trigger every case: near-expiry items, both discount tiers, shippable and short-stock requests, a FEFO shipment split across batches, and one disposal for each reason. Six queries checked the rules against it.</p>
-        <ul class="stage-map">
-          <li><b>Stock by product</b><span>Totals across batches for six products, e.g. strawberries 75, tofu 8.</span></li>
-          <li><b>Near-expiry items</b><span>Five batches within 3 days, soonest first. Tofu expires today.</span></li>
-          <li><b>Automatic discounts</b><span>50% at &le;1 day and 30% at &le;3 days. Strawberries expiring tomorrow drop from &#8361;5,000 to &#8361;2,500.</span></li>
-          <li><b>Can it ship?</b><span>Five requests checked. Milk: 90 requested, 80 in stock, so <em>Unavailable</em>.</span></li>
-          <li><b>FEFO shipment log</b><span>Strawberries 40 &rarr; 30 from the batch expiring 7 Jun, then 10 from 9 Jun. Salad 60 &rarr; 25 + 35.</span></li>
-          <li><b>Disposal log</b><span>Three records: expired, damaged packaging, and failed inspection.</span></li>
+        <ul class="mini-boxes cols-3 has-num">
+          <li><em>Stock by product</em><b>75</b><span>Strawberries, summed across batches</span></li>
+          <li><em>Near-expiry items</em><b>5 batches</b><span>Within 3 days; tofu expires today</span></li>
+          <li><em>Automatic discounts</em><b>&#8361;5,000 &rarr; 2,500</b><span>Strawberries, 1 day left (50% off)</span></li>
+          <li><em>Can it ship?</em><b>90 &gt; 80</b><span>Milk order marked Unavailable</span></li>
+          <li><em>FEFO shipment</em><b>30 + 10</b><span>40 strawberries from two batches</span></li>
+          <li><em>Disposal log</em><b>3 records</b><span>Expired, damaged, failed inspection</span></li>
         </ul>
 
         <details class="disclosure">
@@ -404,11 +404,11 @@ ORDER BY d.disposal_date;</code></pre>
         <h3>Admin dashboard</h3>
         <p>The dashboard turns the queries into one screen for the warehouse manager. Four counts sit on top (total stock, near-expiry stock, pending requests, today&rsquo;s disposals), and each panel below answers one requirement.</p>
         <div class="figure"><img loading="lazy" decoding="async" src="assets/kurly/dashboard.jpg" alt="Admin dashboard with stock by product, near-expiry discounts, shipment request status, and disposal log" data-missing="Admin dashboard &mdash; upload as kurly/dashboard.png"></div>
-        <ul class="ticks" style="margin-top:16px">
-          <li><b>Stock by product</b> (R1): totals per product and category</li>
-          <li><b>Near-expiry &amp; discounts</b> (R2, R6): days left in red or amber, with the discount tier as a badge</li>
-          <li><b>Shipment requests</b> (R4, R5): each request&rsquo;s status as Complete, Pending, or Unavailable</li>
-          <li><b>Disposal log</b> (R3): quantity, reason, and date</li>
+        <ul class="mini-boxes">
+          <li><em>R1</em><b>Stock by product</b><span>Totals per product and category</span></li>
+          <li><em>R2 &middot; R6</em><b>Near-expiry &amp; discounts</b><span>Days left in red or amber, tier badge</span></li>
+          <li><em>R4 &middot; R5</em><b>Shipment requests</b><span>Complete, Pending, or Unavailable</span></li>
+          <li><em>R3</em><b>Disposal log</b><span>Quantity, reason, and date</span></li>
         </ul>
       </section>
 
