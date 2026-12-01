@@ -213,13 +213,29 @@
 
         <div class="change">
           <div class="change-title"><span>01</span><strong>Tire Finder</strong></div>
-          <div class="concept">
-            <div class="figure"><img loading="lazy" decoding="async" src="assets/nexen/tire-finder.jpg" alt="Tire Finder prototype: progress steps on the left, tire size inputs in the center" data-missing="Tire Finder prototype (GIF) &mdash; upload as nexen/tire-finder.gif"></div>
+          <span class="compare-label">BEFORE &middot; 5 SCREENS</span>
+          <div class="strip-wrap">
+          <ul class="step-strip">
+            <li><a href="assets/nexen/tf-step1.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/tf-step1.jpg" alt="Original Tire Finder step 1: Brand"></a><em>Step 1</em><b>Brand</b><span>Pick from 40+ brands, no search</span></li>
+            <li><a href="assets/nexen/tf-step2.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/tf-step2.jpg" alt="Original Tire Finder step 2: Car"></a><em>Step 2</em><b>Car</b><span>Scroll the model list</span></li>
+            <li><a href="assets/nexen/tf-step3.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/tf-step3.jpg" alt="Original Tire Finder step 3: Model"></a><em>Step 3</em><b>Model</b><span>Pick the generation</span></li>
+            <li><a href="assets/nexen/tf-step4.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/tf-step4.jpg" alt="Original Tire Finder step 4: Fuel"></a><em>Step 4</em><b>Fuel</b><span>One more choice</span></li>
+            <li><a href="assets/nexen/tf-step5.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/tf-step5.jpg" alt="Original Tire Finder step 5: Size"></a><em>Step 5</em><b>Size</b><span>Finally, a tire size</span></li>
+          </ul>
+            <button class="strip-btn strip-prev" type="button" aria-label="Previous steps"><i class="bi bi-chevron-double-left" aria-hidden="true"></i></button>
+            <button class="strip-btn strip-next" type="button" aria-label="More steps"><i class="bi bi-chevron-double-right" aria-hidden="true"></i></button>
+          </div>
+          <p class="fig-note" style="text-align:left">Scroll sideways &raquo; to see all five steps. No search box, and the flow ends at a tire size.</p>
+          <div class="flow-down"><i class="bi bi-arrow-down" aria-hidden="true"></i></div>
+          <span class="compare-label">AFTER &middot; 4 STEPS</span>
+          <div class="concept" style="margin-top:8px">
+            <div class="figure"><a href="assets/nexen/tire-finder.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/tire-finder.jpg" alt="Redesigned Tire Finder: progress steps on the left, tire size inputs in the center"></a></div>
             <div class="concept-text">
               <ul class="ticks">
-                <li>A progress tracker shows every step before the buyer starts</li>
-                <li>Inputs split across steps, with only a few fields on each</li>
-                <li>Results lead straight to dealer inquiry, booking, and reviews</li>
+                <li><b>5 steps &rarr; 4:</b> a shorter flow from car to tire</li>
+                <li><b>Type to search:</b> no more scrolling through long lists</li>
+                <li><b>Visual guide:</b> a tire-size diagram beside each input shows what to enter</li>
+                <li><b>Sticky progress panel:</b> on the left, so buyers always know where they are</li>
               </ul>
             </div>
           </div>
@@ -227,8 +243,21 @@
 
         <div class="change">
           <div class="change-title"><span>02</span><strong>Navigation &amp; Dealer Finder</strong></div>
-          <div class="figure"><a href="assets/nexen/dealer-finder.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/dealer-finder.jpg" alt="Redesigned navigation with buyer-task menus and a dealer finder listing nearby stores"></a></div>
-          <p style="margin-top:16px">Menus now follow buyer tasks: Tires, Find a Store, Tire Guide, Brand, Promotions, and Support. Corporate and investor pages move to the footer, and every flow ends at a dealer.</p>
+          <div class="compare">
+            <div>
+              <span class="compare-label">BEFORE</span>
+              <div class="figure"><a href="assets/nexen/before-nav.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/before-nav.jpg" alt="Original navigation: the Service menu mixes tire search, dealers, warranty, and recruiting"></a></div>
+            </div>
+            <i class="bi bi-arrow-right compare-arrow" aria-hidden="true"></i>
+            <div>
+              <span class="compare-label">AFTER</span>
+              <div class="figure"><a href="assets/nexen/dealer-finder.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/nexen/dealer-finder.jpg" alt="Redesigned navigation with buyer-task menus and a dealer finder listing nearby stores"></a></div>
+            </div>
+          </div>
+          <div class="change-caption">
+            <strong>Menus by buyer task, not by org chart</strong>
+            <p>Before, one &ldquo;Service&rdquo; menu mixed tire search, dealers, warranty, and even recruiting. Now menus follow buyer tasks (Tires, Find a Store, Tire Guide, Brand, Promotions, Support), corporate and investor pages move to the footer, and every flow ends at a dealer.</p>
+          </div>
         </div>
       </section>
 
@@ -262,10 +291,10 @@
         </aside>
       </div>
 
-      <a class="next-link glass is-interactive is-lift" href="project-boj.html" data-reveal>
-        <span><span class="meta-label">Next</span><b>Baekjoon Online Judge Interface Redesign</b></span>
-        <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </a>
+      <nav class="page-nav" aria-label="Project navigation" data-reveal>
+        <a class="glass is-interactive is-lift" href="index.html#selected"><i class="bi bi-arrow-left" aria-hidden="true"></i><span><span class="meta-label">Back</span><b>Main page</b></span></a>
+        <a class="glass is-interactive is-lift is-next" href="project-boj.html"><span><span class="meta-label">Next project</span><b>Baekjoon Online Judge Interface Redesign</b></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </nav>
     </main>
 
     <footer class="footer">

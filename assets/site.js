@@ -111,3 +111,21 @@
   }, { rootMargin: '-30% 0px -60% 0px' });
   Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
 })();
+
+/* Step strip: scroll buttons + edge state */
+document.querySelectorAll('.strip-wrap').forEach(function (wrap) {
+  var strip = wrap.querySelector('.step-strip');
+  if (!strip) return;
+  function update() {
+    var max = strip.scrollWidth - strip.clientWidth;
+    wrap.classList.toggle('at-end', strip.scrollLeft >= max - 4);
+    wrap.classList.toggle('scrolled', strip.scrollLeft > 4);
+  }
+  function go(dir) { strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: 'smooth' }); }
+  var n = wrap.querySelector('.strip-next'), p = wrap.querySelector('.strip-prev');
+  if (n) n.addEventListener('click', function () { go(1); });
+  if (p) p.addEventListener('click', function () { go(-1); });
+  strip.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
