@@ -1406,3 +1406,30 @@ a.card:hover { text-decoration: none; }
 .mini-boxes.has-num b { font-size: 22px; letter-spacing: -0.02em; }
 @media (max-width: 860px) { .mini-boxes.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .mini-boxes, .mini-boxes.cols-3 { grid-template-columns: 1fr; } }
+
+/* BOJ: 3x3 screen grid */
+.screen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin: 14px 0 0; padding: 0; list-style: none; }
+.screen-grid li { display: flex; flex-direction: column; gap: 2px; }
+.screen-grid a { display: block; margin-bottom: 8px; overflow: hidden; border-radius: var(--r-sm); background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.screen-grid img { display: block; width: 100%; aspect-ratio: 1720 / 690; object-fit: cover; transition: transform .3s ease; }
+.screen-grid a:hover img { transform: scale(1.03); }
+.screen-grid b { font-size: 14.5px; font-weight: 650; }
+.screen-grid span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 860px) { .screen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .screen-grid { grid-template-columns: 1fr; } }
+.fig-note { margin: 10px 0 0; text-align: center; font-size: 13.5px; color: var(--ink-3); }
+.disclosure.is-small summary { font-size: 14px; }
+
+/* Two minor changes side by side */
+.change-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
+.change-pair > .change { margin-top: 0; }
+.change-pair > .change + .change { padding-top: 0; border-top: 0; }
+.change-pair .change-title strong { font-size: 16px; }
+.change-pair .change-caption p { font-size: 14px; }
+@media (max-width: 860px) { .change-pair { grid-template-columns: 1fr; } }
+/* Align title, image, and caption rows across the pair */
+@media (min-width: 861px) {
+  .change-pair { grid-template-rows: auto auto auto; row-gap: 0; }
+  .change-pair > .change { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+  .change-pair > .change > .figure { align-self: start; }
+}
