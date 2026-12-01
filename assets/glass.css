@@ -1500,3 +1500,13 @@ a.card:hover { text-decoration: none; }
 .pf-row b { font-size: 15px; }
 .pf-row span:not(.pf-tag) { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 @media (max-width: 860px) { .pf-row { grid-template-columns: 1fr; } }
+
+/* Discourage copying: no text selection or image dragging */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+img { -webkit-user-drag: none; user-drag: none; }
+
+/* In-page viewer for case-study images (wide sheets and slides) */
+.lightbox.is-wide { max-width: 96vw; }
+.lightbox.is-wide img { display: block; max-width: 96vw; max-height: 88vh; background: #fff; cursor: zoom-out; }
+.lightbox.is-wide .icon-btn { top: 10px; right: 10px; background: rgba(20, 20, 28, 0.55); }

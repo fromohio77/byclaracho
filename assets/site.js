@@ -129,3 +129,49 @@ document.querySelectorAll('.strip-wrap').forEach(function (wrap) {
   window.addEventListener('resize', update);
   update();
 });
+
+/* Discourage copying: block copy and cut everywhere; right-click and dragging only on images */
+['copy', 'cut'].forEach(function (type) {
+  document.addEventListener(type, function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea, [contenteditable]')) return;
+    e.preventDefault();
+  });
+});
+['contextmenu', 'dragstart'].forEach(function (type) {
+  document.addEventListener(type, function (e) {
+    if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+});
+
+/* ---------- case-study images: open in an in-page viewer instead of a new tab ---------- */
+(function () {
+  var links = Array.prototype.filter.call(document.querySelectorAll('a[href]'), function (a) {
+    return /\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(a.getAttribute('href'));
+  });
+  if (!links.length) return;
+  var box = document.getElementById('lightbox');
+  if (!box) {
+    box = document.createElement('dialog');
+    box.className = 'lightbox is-wide';
+    box.id = 'lightbox';
+    box.setAttribute('aria-label', 'Image viewer');
+    box.innerHTML = '<img src="" alt=""><button class="icon-btn" type="button" data-close aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>';
+    document.body.appendChild(box);
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.querySelector('[data-close]').addEventListener('click', function () { box.close(); });
+  }
+  if (typeof box.showModal !== 'function') return;
+  var big = box.querySelector('img');
+  if (box.classList.contains('is-wide')) big.addEventListener('click', function () { box.close(); });
+  links.forEach(function (a) {
+    a.removeAttribute('target');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var thumb = a.querySelector('img');
+      big.src = a.getAttribute('href');
+      big.alt = thumb ? thumb.alt : '';
+      box.showModal();
+    });
+  });
+})();
