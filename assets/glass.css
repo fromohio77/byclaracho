@@ -1435,13 +1435,14 @@ a.card:hover { text-decoration: none; }
 }
 
 /* Bottom project navigation */
-.page-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 28px; }
+.page-nav { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; }
+.page-nav a { flex: 0 1 340px; min-width: 0; }
 .page-nav a { display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-radius: var(--r-xl); color: inherit; }
 .page-nav a:hover { text-decoration: none; }
 .page-nav a.is-next { justify-content: flex-end; text-align: right; }
 .page-nav b { display: block; font-size: 16px; }
 .page-nav .bi { flex: none; font-size: 20px; color: var(--accent-ink); }
-@media (max-width: 720px) { .page-nav { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .page-nav { flex-direction: column; } .page-nav a { flex-basis: auto; } }
 
 /* NEXEN: horizontally scrolling step strip */
 .step-strip { display: flex; gap: 14px; margin: 8px 0 0; padding: 4px 2px 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
@@ -1467,3 +1468,35 @@ a.card:hover { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .strip-next { animation: none; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .strip-wrap { --strip-fade: rgba(24,24,30,.95); } }
 :root[data-theme="dark"] .strip-wrap { --strip-fade: rgba(24,24,30,.95); }
+
+/* NEXEN findings: three diagnostic cards */
+.diag-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.diag-cards article { display: flex; flex-direction: column; padding: 20px 20px 22px; border-radius: var(--r-md); background: var(--field); box-shadow: inset 0 0 0 1px var(--line); }
+.diag-tag { font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); }
+.diag-num { margin-top: 10px; font-size: 38px; font-weight: 750; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.diag-num small { font-size: 18px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.diag-sub { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+.diag-cards strong { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; }
+.diag-cards p { margin: 4px 0 0 !important; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 860px) { .diag-cards { grid-template-columns: 1fr; } }
+
+/* Conclusions under the three diagnostic cards */
+.so-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 10px 0 0; padding: 0 1.2%; list-style: none; }
+.so-row li { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--accent-soft); }
+.so-row .bi { flex: none; margin-top: 2px; color: var(--accent-ink); }
+.so-row b { display: block; font-size: 14.5px; color: var(--accent-ink); }
+.so-row span { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 860px) { .so-row { grid-template-columns: 1fr; } }
+
+/* Problem -> Fix under each diagnostic card */
+.pf-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 10px 0 0; padding: 0 1.2%; list-style: none; }
+.pf-row li { display: flex; flex-direction: column; gap: 6px; }
+.pf-problem, .pf-fix { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--r-md); }
+.pf-problem { flex: 1; background: rgba(192, 96, 107, .10); box-shadow: inset 0 0 0 1px rgba(192, 96, 107, .22); }
+.pf-fix { background: var(--accent-soft); }
+.pf-tag { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pf-problem .pf-tag, .pf-problem b { color: #b0505c; }
+.pf-fix .pf-tag, .pf-fix b { color: var(--accent-ink); }
+.pf-row b { font-size: 15px; }
+.pf-row span:not(.pf-tag) { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 860px) { .pf-row { grid-template-columns: 1fr; } }
